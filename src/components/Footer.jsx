@@ -36,7 +36,7 @@ const Footer = () => {
 
                         {/* Contact */}
                         <div className="space-y-3">
-                            <a href="mailto:hello@amdox.io" className="flex items-center gap-3 text-sm text-gray-600 hover:text-green-600 transition-colors">
+                            <a href="mailto:hello@amdox.io" className="flex items-center gap-3 text-sm text-gray-600 hover:text-brand-600 transition-colors">
                                 <Mail className="w-4 h-4" />
                                 hello@amdox.io
                             </a>
@@ -52,51 +52,51 @@ const Footer = () => {
                         <div>
                             <h3 className="font-semibold text-gray-900 mb-4">Product</h3>
                             <ul className="space-y-3">
-                                <li><Link to="/search" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Search</Link></li>
-                                <li><Link to="/analytics" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Analytics</Link></li>
-                                <li><Link to="/signals" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Signals</Link></li>
-                                <li><Link to="/matching" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Matching</Link></li>
+                                <li><Link to="/search" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Search</Link></li>
+                                <li><Link to="/analytics" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Analytics</Link></li>
+                                <li><Link to="/signals" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Signals</Link></li>
+                                <li><Link to="/matching" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Matching</Link></li>
                             </ul>
                         </div>
 
                         <div>
                             <h3 className="font-semibold text-gray-900 mb-4">Company</h3>
                             <ul className="space-y-3">
-                                <li><Link to="/about" className="text-sm text-gray-600 hover:text-green-600 transition-colors">About</Link></li>
-                                <li><Link to="/careers" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Careers</Link></li>
-                                <li><Link to="/partners" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Partners</Link></li>
-                                <li><Link to="/press" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Press</Link></li>
+                                <li><Link to="/about" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">About</Link></li>
+                                <li><Link to="/careers" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Careers</Link></li>
+                                <li><Link to="/partners" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Partners</Link></li>
+                                <li><Link to="/press" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Press</Link></li>
                             </ul>
                         </div>
 
                         <div>
                             <h3 className="font-semibold text-gray-900 mb-4">Resources</h3>
                             <ul className="space-y-3">
-                                <li><Link to="/blog" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Blog</Link></li>
-                                <li><Link to="/help" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Help Center</Link></li>
-                                <li><Link to="/guides" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Guides</Link></li>
-                                <li><Link to="/status" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Status</Link></li>
+                                <li><Link to="/blog" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Blog</Link></li>
+                                <li><Link to="/help" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Help Center</Link></li>
+                                <li><Link to="/guides" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Guides</Link></li>
+                                <li><Link to="/status" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Status</Link></li>
                             </ul>
                         </div>
 
                         <div>
                             <h3 className="font-semibold text-gray-900 mb-4">Legal</h3>
                             <ul className="space-y-3">
-                                <li><Link to="/terms" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Terms</Link></li>
-                                <li><Link to="/privacy" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Privacy</Link></li>
-                                <li><Link to="/cookies" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Cookies</Link></li>
-                                <li><Link to="/licenses" className="text-sm text-gray-600 hover:text-green-600 transition-colors">Licenses</Link></li>
+                                <li><Link to="/terms" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Terms</Link></li>
+                                <li><Link to="/privacy" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Privacy</Link></li>
+                                <li><Link to="/cookies" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Cookies</Link></li>
+                                <li><Link to="/licenses" className="text-sm text-gray-600 hover:text-brand-600 transition-colors">Licenses</Link></li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
                 {/* Newsletter */}
-                <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 md:p-12 mb-12">
+                <div className="bg-ink rounded-3xl p-8 md:p-12 mb-12">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div>
                             <h3 className="text-2xl font-bold text-white mb-2">Stay Updated</h3>
-                            <p className="text-gray-400 text-sm">Get weekly insights on recruitment trends and career growth.</p>
+                            <p className="text-accent text-sm">Get weekly insights on recruitment trends and career growth.</p>
                         </div>
                         <div className="flex gap-2 w-full md:w-auto md:min-w-[400px]">
                             <input
@@ -104,9 +104,9 @@ const Footer = () => {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="Enter your email"
-                                className="flex-1 px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white text-sm placeholder:text-gray-400 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20"
+                                className="flex-1 px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white text-sm placeholder:text-accent focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
                             />
-                            <button className="px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold rounded-xl hover:from-green-600 hover:to-green-700 transition-all flex items-center gap-2 shadow-lg shadow-green-500/20">
+                            <button className="px-6 py-3 bg-gradient-to-r from-primary to-primary-strong text-white font-semibold rounded-xl hover:from-primary-strong hover:to-primary-strong transition-all flex items-center gap-2 shadow-lg shadow-brand-500/20">
                                 <Send className="w-4 h-4" />
                             </button>
                         </div>
@@ -121,10 +121,10 @@ const Footer = () => {
                         </p>
 
                         <div className="flex items-center gap-4">
-                            <a href="#" className="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 hover:bg-green-600 hover:text-white transition-all">
+                            <a href="#" className="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-all">
                                 <Linkedin className="w-4 h-4" />
                             </a>
-                            <a href="#" className="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 hover:bg-green-600 hover:text-white transition-all">
+                            <a href="#" className="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-all">
                                 <Github className="w-4 h-4" />
                             </a>
                         </div>

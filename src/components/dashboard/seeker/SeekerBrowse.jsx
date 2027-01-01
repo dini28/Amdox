@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, SlidersHorizontal, LayoutGrid, LayoutList } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import JobCard from '../../JobCard';
@@ -6,15 +6,16 @@ import FilterSidebar from '../../FilterSidebar';
 import { useJobContext } from '../../../context/JobContext';
 import { useDebounce } from '../../../hooks/useDebounce';
 import { cn } from '../../../utils/cn';
+import { createEmptyFilters, filterJobs } from '../../../utils/jobFilters';
 
 const SeekerBrowse = ({ onJobClick }) => {
-    const { jobs: allJobs } = useJobContext();
+    const { jobs: allJobs, user } = useJobContext();
     const [searchTerm, setSearchTerm] = useState('');
     const debouncedSearch = useDebounce(searchTerm, 300);
     const [isLoading, setIsLoading] = useState(false);
     const [viewMode, setViewMode] = useState('grid');
     const [isFilterOpen, setIsFilterOpen] = useState(false);
-    const [filters, setFilters] = useState({ type: [], level: [], salaryRange: [0, 200] });
+    const [filters, setFilters] = useState(createEmptyFilters);
 
     useEffect(() => {
         if (searchTerm !== debouncedSearch) setIsLoading(true);
@@ -24,16 +25,7 @@ const SeekerBrowse = ({ onJobClick }) => {
         }
     }, [debouncedSearch, searchTerm]);
 
-    const filteredJobs = useMemo(() => {
-        return allJobs.filter(job => {
-            const matchesSearch = job.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
-                job.company.toLowerCase().includes(debouncedSearch.toLowerCase());
-            const matchesType = filters.type.length === 0 || filters.type.includes(job.type);
-            const jobSalary = parseInt(job.salary?.replace(/\D/g, '') || '0');
-            const matchesSalary = jobSalary >= filters.salaryRange[0] && jobSalary <= filters.salaryRange[1];
-            return matchesSearch && matchesType && matchesSalary;
-        });
-    }, [allJobs, debouncedSearch, filters]);
+    const filteredJobs = filterJobs(allJobs, debouncedSearch, filters);
 
     // Skeleton Loader
     const SkeletonJobCard = () => (
@@ -60,8 +52,8 @@ const SeekerBrowse = ({ onJobClick }) => {
         >
             {/* Search & Toolbar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex-1 relative flex items-center bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-4 focus-within:ring-green-100 focus-within:border-green-600 transition-all group overflow-hidden max-w-2xl">
-                    <Search className="absolute left-4 w-4 h-4 text-slate-400 group-focus-within:text-green-600 transition-colors" />
+                <div className="flex-1 relative flex items-center bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-4 focus-within:ring-brand-100 focus-within:border-brand-600 transition-all group overflow-hidden max-w-2xl">
+                    <Search className="absolute left-4 w-4 h-4 text-slate-400 group-focus-within:text-brand-600 transition-colors" />
                     <input
                         type="text"
                         value={searchTerm}
@@ -76,7 +68,7 @@ const SeekerBrowse = ({ onJobClick }) => {
                         className={cn(
                             "px-6 py-3 border rounded-2xl text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-2 shadow-sm",
                             isFilterOpen
-                                ? "bg-green-600 text-white border-green-600"
+                                ? "bg-primary text-white border-primary"
                                 : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
                         )}
                     >
@@ -93,7 +85,7 @@ const SeekerBrowse = ({ onJobClick }) => {
                                 onClick={() => setViewMode(mode.id)}
                                 className={cn(
                                     "p-2.5 rounded-xl text-slate-400 transition-all",
-                                    viewMode === mode.id && "bg-slate-100 text-green-600"
+                                    viewMode === mode.id && "bg-slate-100 text-brand-600"
                                 )}
                             >
                                 <mode.icon className="w-5 h-5" />
@@ -142,6 +134,7 @@ const SeekerBrowse = ({ onJobClick }) => {
                                     index={idx}
                                     viewMode={viewMode}
                                     onClick={(job) => onJobClick(job)}
+                                    isApplied={user.appliedJobs.includes(job.id)}
                                 />
                             ))
                         ) : (

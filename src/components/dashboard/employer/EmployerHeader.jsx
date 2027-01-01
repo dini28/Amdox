@@ -1,25 +1,25 @@
-import { BarChart3, Plus } from 'lucide-react';
+import { Briefcase, LayoutDashboard, Plus, Users } from 'lucide-react';
+import { useJobContext } from '../../../context/JobContext';
+import Button from '../../Button';
 import DashboardHeader from '../common/DashboardHeader';
+import DashboardTabs from '../common/DashboardTabs';
 
-const EmployerHeader = () => {
+const EmployerHeader = ({ activeTab, setActiveTab }) => {
+    const { myJobs, myApplicants } = useJobContext();
+    const tabs = [
+        { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+        { id: 'jobs', label: 'Jobs', icon: Briefcase, count: myJobs.length },
+        { id: 'applicants', label: 'Applicants', icon: Users, count: myApplicants.length }
+    ];
+
     return (
         <DashboardHeader
-            title="Talent"
-            highlight="Acquisition"
-            description="Architecting your team with surgical precision."
-            badges={[
-                { text: 'Employer Protocol', highlight: true },
-                { text: 'Talent Acquisition Layer', highlight: false }
-            ]}
+            title="Employer"
+            highlight="Hub"
+            description="Manage your jobs and the people who apply."
+            tabs={<DashboardTabs tabs={tabs} active={activeTab} onChange={setActiveTab} />}
         >
-            <button className="px-8 py-3 text-xs font-bold uppercase tracking-widest transition-all rounded-xl text-slate-500 hover:bg-slate-50 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4" />
-                Analytics
-            </button>
-            <button className="px-8 py-3 bg-green-600 text-white shadow-lg shadow-green-600/20 text-xs font-bold uppercase tracking-widest transition-all rounded-xl flex items-center gap-2 hover:bg-green-700">
-                <Plus className="w-4 h-4" />
-                New Position
-            </button>
+            <Button to="/employer/postjob" icon={Plus} iconPosition="left" className="w-full sm:w-auto min-h-11">Post a job</Button>
         </DashboardHeader>
     );
 };

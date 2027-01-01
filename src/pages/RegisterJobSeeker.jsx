@@ -51,14 +51,14 @@ const RegisterJobSeeker = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 py-12">
+        <div className="min-h-screen bg-page flex items-center justify-center p-4 py-12">
             <div className="max-w-3xl w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
                 <div className="p-8 md:p-12 lg:p-16">
 
                     <div className="text-center mb-10">
                         <Link to="/" className="inline-block mb-6">
-                            <h2 className="text-2xl font-black tracking-tighter text-emerald-900">
-                                AMDOX<span className="text-emerald-500">.</span>
+                            <h2 className="text-2xl font-black tracking-tighter text-brand-900">
+                                AMDOX<span className="text-brand-600">.</span>
                             </h2>
                         </Link>
                         <h1 className="text-3xl font-bold text-slate-900 mb-3">Job Seeker Registration</h1>
@@ -83,7 +83,7 @@ const RegisterJobSeeker = () => {
                                             onChange={handleChange}
                                             required
                                             type="text"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="John"
                                         />
                                     </div>
@@ -98,7 +98,7 @@ const RegisterJobSeeker = () => {
                                             onChange={handleChange}
                                             required
                                             type="text"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="Doe"
                                         />
                                     </div>
@@ -115,7 +115,7 @@ const RegisterJobSeeker = () => {
                                         onChange={handleChange}
                                         required
                                         type="email"
-                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                         placeholder="john@example.com"
                                     />
                                 </div>
@@ -132,7 +132,7 @@ const RegisterJobSeeker = () => {
                                             onChange={handleChange}
                                             required
                                             type="password"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="••••••••"
                                         />
                                     </div>
@@ -146,7 +146,7 @@ const RegisterJobSeeker = () => {
                                             value={formData.phone}
                                             onChange={handleChange}
                                             type="tel"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="+1 (555) 000-0000"
                                         />
                                     </div>
@@ -169,7 +169,7 @@ const RegisterJobSeeker = () => {
                                         value={formData.headline}
                                         onChange={handleChange}
                                         type="text"
-                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                         placeholder="e.g. Senior Full Stack Developer"
                                     />
                                 </div>
@@ -182,7 +182,7 @@ const RegisterJobSeeker = () => {
                                     value={formData.bio}
                                     onChange={handleChange}
                                     rows="4"
-                                    className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium resize-none"
+                                    className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium resize-none"
                                     placeholder="Tell us a bit about your professional background and goals..."
                                 ></textarea>
                             </div>
@@ -197,7 +197,7 @@ const RegisterJobSeeker = () => {
                                             value={formData.portfolioUrl}
                                             onChange={handleChange}
                                             type="url"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="https://yourwebsite.com"
                                         />
                                     </div>
@@ -211,7 +211,7 @@ const RegisterJobSeeker = () => {
                                             value={formData.linkedinUrl}
                                             onChange={handleChange}
                                             type="url"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="https://linkedin.com/in/..."
                                         />
                                     </div>
@@ -234,7 +234,7 @@ const RegisterJobSeeker = () => {
                                             name="experienceYears"
                                             value={formData.experienceYears}
                                             onChange={handleChange}
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium appearance-none"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium appearance-none"
                                         >
                                             <option value="">Select Experience</option>
                                             <option value="entry">Entry Level</option>
@@ -253,7 +253,7 @@ const RegisterJobSeeker = () => {
                                             name="educationLevel"
                                             value={formData.educationLevel}
                                             onChange={handleChange}
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium appearance-none"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium appearance-none"
                                         >
                                             <option value="">Select Education</option>
                                             <option value="highschool">High School</option>
@@ -276,7 +276,7 @@ const RegisterJobSeeker = () => {
                                             value={formData.location}
                                             onChange={handleChange}
                                             type="text"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="e.g. New York, London"
                                         />
                                     </div>
@@ -312,7 +312,7 @@ const RegisterJobSeeker = () => {
                                 {isLoading ? 'Creating Account...' : 'Create Account'}
                             </Button>
                             <p className="text-center mt-6 text-sm text-slate-500">
-                                Already have an account? <Link to="/login" className="text-emerald-600 font-bold hover:underline">Sign In</Link>
+                                Already have an account? <Link to="/login" className="text-brand-600 font-bold hover:underline">Sign In</Link>
                             </p>
                         </div>
 

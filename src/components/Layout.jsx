@@ -1,6 +1,7 @@
 import Header from './Header';
 import HomeHeader from './HomeHeader';
 import Sidebar from './Sidebar';
+import BottomNav from './BottomNav';
 import Footer from './Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
@@ -11,7 +12,7 @@ const Layout = ({ children }) => {
     const isLandingPage = ['/', '/about'].includes(location.pathname);
 
     return (
-        <div className="min-h-screen bg-white dark:bg-black transition-colors duration-500 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+        <div className="min-h-screen bg-page transition-colors duration-500 selection:bg-ink selection:text-accent">
             {isLandingPage ? <HomeHeader /> : <Header />}
 
             <AnimatePresence mode="wait">
@@ -27,9 +28,11 @@ const Layout = ({ children }) => {
                 )}
             </AnimatePresence>
 
+            {!isLandingPage && <BottomNav />}
+
             <main className={cn(
                 "transition-all duration-500 min-h-screen flex flex-col",
-                !isLandingPage && "lg:ml-64"
+                !isLandingPage && "pb-16 lg:pb-0 lg:ml-64"
             )}>
                 <div className="flex-1">
                     <AnimatePresence mode="wait">

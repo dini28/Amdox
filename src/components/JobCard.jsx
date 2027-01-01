@@ -10,34 +10,34 @@ const JobCard = ({ job, index, viewMode, onClick, isApplied }) => {
             layout
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.05 }}
+            transition={{ delay: (index || 0) * 0.05 }}
             onClick={() => onClick(job)}
             className={cn(
-                "group relative bg-white border border-gray-100 rounded-3xl transition-all duration-300 cursor-pointer hover:border-green-200 hover:shadow-lg hover:shadow-green-900/5 overflow-hidden",
-                isGrid ? "flex flex-col p-6 min-h-[300px]" : "flex items-center p-6 gap-6"
+                "group relative bg-white border border-gray-100 rounded-3xl transition-all duration-300 cursor-pointer hover:border-brand-200 hover:shadow-lg hover:shadow-brand-900/5 overflow-hidden",
+                isGrid ? "flex flex-col p-5 sm:p-6 sm:min-h-[260px]" : "flex flex-col lg:flex-row lg:items-center p-5 sm:p-6 lg:gap-6"
             )}
         >
             <div className="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-10 transition-opacity">
-                <ArrowUpRight className="w-24 h-24 text-green-600 transform translate-x-8 -translate-y-8" />
+                <ArrowUpRight className="w-24 h-24 text-brand-600 transform translate-x-8 -translate-y-8" />
             </div>
 
             {/* Header */}
             <div className="flex items-start justify-between mb-6 z-10 relative">
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-900 font-black text-xl border border-gray-100 group-hover:bg-green-600 group-hover:text-white group-hover:border-green-600 transition-colors">
+                    <div className="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-900 font-black text-xl border border-gray-100 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-colors">
                         {job.company?.[0]}
                     </div>
                     <div>
                         <div className="flex items-center gap-2 mb-1">
-                            <span className="text-xs font-bold text-gray-500 uppercase tracking-wide group-hover:text-green-600 transition-colors">
+                            <span className="text-xs font-bold text-gray-500 uppercase tracking-wide group-hover:text-brand-600 transition-colors">
                                 {job.company}
                             </span>
                             {job.verified && (
-                                <ShieldCheck className="w-3 h-3 text-blue-500" />
+                                <ShieldCheck className="w-3 h-3 text-brand-500" />
                             )}
                         </div>
                         <h3 className={cn(
-                            "font-bold text-gray-900 leading-tight group-hover:text-green-600 transition-colors",
+                            "font-bold text-gray-900 leading-tight group-hover:text-brand-600 transition-colors",
                             isGrid ? "text-xl" : "text-lg"
                         )}>
                             {job.title}
@@ -49,7 +49,7 @@ const JobCard = ({ job, index, viewMode, onClick, isApplied }) => {
             {/* Details */}
             <div className={cn(
                 "grid gap-y-3 gap-x-6 text-sm text-gray-600 font-medium mb-6 z-10 relative",
-                isGrid ? "grid-cols-2" : "grid-cols-4 flex-1"
+                isGrid ? "grid-cols-2" : "grid-cols-2 xl:grid-cols-4 flex-1 lg:mb-0"
             )}>
                 <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-gray-400" />
@@ -77,18 +77,18 @@ const JobCard = ({ job, index, viewMode, onClick, isApplied }) => {
                     </span>
                 )}
                 {(job.skills || job.tags)?.slice(0, 3).map(tag => (
-                    <span key={tag} className="px-2.5 py-1 bg-gray-50 text-gray-600 text-xs font-bold rounded-lg border border-gray-100 group-hover:border-green-100 group-hover:bg-green-50 group-hover:text-green-700 transition-colors uppercase tracking-wide">
+                    <span key={tag} className="px-2.5 py-1 bg-gray-50 text-gray-600 text-xs font-bold rounded-lg border border-gray-100 group-hover:border-brand-100 group-hover:bg-brand-50 group-hover:text-brand-700 transition-colors uppercase tracking-wide">
                         {tag}
                     </span>
                 ))}
             </div>
 
             {!isGrid && (
-                <div className="shrink-0 flex items-center gap-4 pl-6 border-l border-gray-100">
+                <div className="hidden lg:flex shrink-0 items-center gap-4 pl-6 border-l border-gray-100">
                     <span className={cn(
                         "px-3 py-1 text-xs font-bold rounded-lg border",
                         isApplied
-                            ? "bg-blue-50 text-blue-700 border-blue-100"
+                            ? "bg-brand-50 text-brand-700 border-brand-100"
                             : "bg-gray-50 text-gray-600 border-gray-200"
                     )}>
                         {isApplied ? 'Applied' : 'Details'}

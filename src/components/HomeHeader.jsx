@@ -44,7 +44,7 @@ const HomeHeader = () => {
                     <Link
                         key={item.label}
                         to={item.path}
-                        className="text-2sm font-bold text-gray-600 hover:text-green-600 transition-colors"
+                        className="text-2sm font-bold text-gray-600 hover:text-brand-600 transition-colors"
                     >
                         {item.label}
                     </Link>
@@ -53,23 +53,15 @@ const HomeHeader = () => {
 
             {/* Right Side Actions */}
             <div className="flex items-center gap-4">
-                <Button
-                    to="/login"
-                    variant="dark"
-                    size="sm"
-                    className="hidden lg:flex"
-                >
-                    Login
-                </Button>
-                <Button
-                    to="/register"
-                    variant="dark"
-                    size="sm"
-                    className="hidden lg:flex"
-                    icon={ArrowRight}
-                >
-                    Register
-                </Button>
+                {/* Hidden through a wrapper: Button's own inline-flex would override "hidden" */}
+                <div className="hidden lg:flex items-center gap-4">
+                    <Button to="/login" variant="dark" size="sm">
+                        Login
+                    </Button>
+                    <Button to="/register" variant="dark" size="sm" icon={ArrowRight}>
+                        Register
+                    </Button>
+                </div>
 
                 {/* Mobile Menu Toggle */}
                 <button
@@ -88,7 +80,7 @@ const HomeHeader = () => {
                             key={item.label}
                             to={item.path}
                             onClick={() => setShowMobileMenu(false)}
-                            className="text-sm font-medium text-gray-600 hover:text-green-600 py-2"
+                            className="text-sm font-medium text-gray-600 hover:text-brand-600 py-2"
                         >
                             {item.label}
                         </Link>

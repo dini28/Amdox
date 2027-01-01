@@ -64,6 +64,17 @@ The platform adapts contextually based on the user's role:
     -   Local: `http://localhost:5173`
     -   Network: `http://<your-ip>:5173`
 
+### Demo accounts
+
+Use the demo buttons on the login page, or sign in with either email and any password:
+
+| Role | Email |
+| --- | --- |
+| Job seeker | `demo.seeker@example.com` |
+| Employer | `demo.employer@example.com` |
+
+Sample data is added to your browser the first time you use one. To start over, clear the site data.
+
 ## Project Structure
 
 ```

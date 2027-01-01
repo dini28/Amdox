@@ -14,10 +14,10 @@ import {
 const StatCard = ({ title, value, change, trend, icon: Icon }) => (
     <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-all group">
         <div className="flex items-start justify-between">
-            <div className={`p-3 rounded-2xl ${trend === 'up' ? 'bg-blue-50 text-blue-600' : 'bg-gray-50 text-gray-600'}`}>
+            <div className={`p-3 rounded-2xl ${trend === 'up' ? 'bg-brand-50 text-brand-600' : 'bg-gray-50 text-gray-600'}`}>
                 <Icon className="w-6 h-6" />
             </div>
-            <div className={`flex items-center gap-1 text-xs font-bold ${trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
+            <div className={`flex items-center gap-1 text-xs font-bold ${trend === 'up' ? 'text-brand-600' : 'text-red-600'}`}>
                 {trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                 {change}
             </div>
@@ -49,7 +49,7 @@ const Dashboard = () => {
                     <button className="px-4 py-2 border border-gray-200 rounded-xl text-sm font-semibold hover:bg-gray-50 transition-all">
                         Export Report
                     </button>
-                    <button className="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all flex items-center gap-2">
+                    <button className="px-4 py-2 bg-brand-600 text-white rounded-xl text-sm font-semibold hover:bg-brand-700 shadow-lg shadow-brand-200 transition-all flex items-center gap-2">
                         <Plus className="w-4 h-4" />
                         Add New Record
                     </button>
@@ -86,9 +86,9 @@ const Dashboard = () => {
                         </thead>
                         <tbody className="divide-y divide-gray-50">
                             {records.map((record) => (
-                                <tr key={record.id} className="hover:bg-blue-50/30 transition-colors group">
+                                <tr key={record.id} className="hover:bg-brand-50/30 transition-colors group">
                                     <td className="px-6 py-4">
-                                        <span className="text-sm font-bold text-blue-600">{record.id}</span>
+                                        <span className="text-sm font-bold text-brand-600">{record.id}</span>
                                     </td>
                                     <td className="px-6 py-4">
                                         <span className="text-sm text-gray-700">{record.type}</span>
@@ -100,7 +100,7 @@ const Dashboard = () => {
                                         <span className="text-sm text-gray-500">{record.date}</span>
                                     </td>
                                     <td className="px-6 py-4">
-                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${record.status === 'Verified' ? 'bg-green-100 text-green-700' :
+                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${record.status === 'Verified' ? 'bg-brand-100 text-brand-700' :
                                                 record.status === 'Pending' ? 'bg-yellow-100 text-yellow-700' :
                                                     'bg-gray-100 text-gray-700'
                                             }`}>
@@ -108,7 +108,7 @@ const Dashboard = () => {
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 text-right">
-                                        <button className="text-sm font-bold text-gray-400 hover:text-blue-600 opacity-0 group-hover:opacity-100 transition-all">
+                                        <button className="text-sm font-bold text-gray-400 hover:text-brand-600 opacity-0 group-hover:opacity-100 transition-all">
                                             View details
                                         </button>
                                     </td>

@@ -1,32 +1,44 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { createContext, useContext, useState, useMemo } from 'react';
+import { findDemoAccount } from '../data/demoData';
 
 const AuthContext = createContext(undefined);
 
-export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
+// Passwords must never be kept in state or written to localStorage
+const withoutPassword = (data) => {
+    const safeData = { ...data };
+    delete safeData.password;
+    return safeData;
+};
 
-    useEffect(() => {
-        // Check local storage for existing session
-        const storedUser = localStorage.getItem('auth_user');
-        if (storedUser) {
-            try {
-                const parsedUser = JSON.parse(storedUser);
-                setUser(parsedUser);
-                setIsAuthenticated(true);
-            } catch (error) {
-                console.error("Failed to parse stored user", error);
-                localStorage.removeItem('auth_user');
-            }
-        }
-        setIsLoading(false);
-    }, []);
+const readStoredUser = () => {
+    try {
+        const storedUser = JSON.parse(localStorage.getItem('auth_user'));
+        if (!storedUser?.email || !storedUser?.role) return null;
+        if (storedUser.password === undefined) return storedUser;
+
+        // Clean up sessions saved before passwords were stripped
+        const safeUser = withoutPassword(storedUser);
+        localStorage.setItem('auth_user', JSON.stringify(safeUser));
+        return safeUser;
+    } catch (error) {
+        console.error("Failed to parse stored user", error);
+        localStorage.removeItem('auth_user');
+        return null;
+    }
+};
+
+const fullName = ({ firstName, lastName }) => [firstName, lastName].filter(Boolean).join(' ');
+
+export const AuthProvider = ({ children }) => {
+    // Read synchronously so protected pages don't bounce to login on refresh
+    const [user, setUser] = useState(readStoredUser);
+    const [isLoading, setIsLoading] = useState(false);
+    const isAuthenticated = Boolean(user);
 
     const login = (email, password, role) => {
         setIsLoading(true);
         // Simulate API call
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             setTimeout(() => {
                 // In a real app, validation would happen here
                 const mockUser = {
@@ -34,11 +46,11 @@ export const AuthProvider = ({ children }) => {
                     email,
                     role, // 'seeker' or 'employer'
                     name: email.split('@')[0], // Placeholder name
-                    avatar: null
+                    avatar: null,
+                    ...findDemoAccount(email)
                 };
 
                 setUser(mockUser);
-                setIsAuthenticated(true);
                 localStorage.setItem('auth_user', JSON.stringify(mockUser));
                 setIsLoading(false);
                 resolve(mockUser);
@@ -51,13 +63,13 @@ export const AuthProvider = ({ children }) => {
         return new Promise((resolve) => {
             setTimeout(() => {
                 const newUser = {
-                    ...data,
+                    ...withoutPassword(data),
+                    name: fullName(data),
                     id: Date.now().toString(),
                     role: 'seeker',
                     avatar: null
                 };
                 setUser(newUser);
-                setIsAuthenticated(true);
                 localStorage.setItem('auth_user', JSON.stringify(newUser));
                 setIsLoading(false);
                 resolve(newUser);
@@ -70,13 +82,13 @@ export const AuthProvider = ({ children }) => {
         return new Promise((resolve) => {
             setTimeout(() => {
                 const newUser = {
-                    ...data,
+                    ...withoutPassword(data),
+                    name: fullName(data),
                     id: Date.now().toString(),
                     role: 'employer',
                     avatar: null // company logo could go here
                 };
                 setUser(newUser);
-                setIsAuthenticated(true);
                 localStorage.setItem('auth_user', JSON.stringify(newUser));
                 setIsLoading(false);
                 resolve(newUser);
@@ -86,7 +98,6 @@ export const AuthProvider = ({ children }) => {
 
     const logout = () => {
         setUser(null);
-        setIsAuthenticated(false);
         localStorage.removeItem('auth_user');
         // Optional: Clear other app data from local storage
     };

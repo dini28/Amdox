@@ -19,7 +19,7 @@ const MessagesHeader = ({ activeTab, setActiveTab }) => {
                     className={cn(
                         "px-6 py-3 text-xs font-bold uppercase tracking-widest transition-all rounded-xl flex items-center gap-2",
                         activeTab === 'messages'
-                            ? "bg-green-600 text-white shadow-lg shadow-green-600/20 hover:bg-green-700"
+                            ? "bg-primary text-white shadow-lg shadow-brand-600/20 hover:bg-primary-strong"
                             : "text-slate-500 hover:bg-slate-50"
                     )}
                 >
@@ -31,7 +31,7 @@ const MessagesHeader = ({ activeTab, setActiveTab }) => {
                     className={cn(
                         "px-6 py-3 text-xs font-bold uppercase tracking-widest transition-all rounded-xl flex items-center gap-2",
                         activeTab === 'notifications'
-                            ? "bg-green-600 text-white shadow-lg shadow-green-600/20 hover:bg-green-700"
+                            ? "bg-primary text-white shadow-lg shadow-brand-600/20 hover:bg-primary-strong"
                             : "text-slate-500 hover:bg-slate-50"
                     )}
                 >

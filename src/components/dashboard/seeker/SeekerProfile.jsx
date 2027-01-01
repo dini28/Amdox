@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import { useAuth } from '../../../context/AuthContext';
+import { useStoredState } from '../../../hooks/useStoredState';
+import { seekerProfileFor } from '../../../utils/profileDefaults';
 import { Camera, Edit2, Save, MapPin, Mail, Github, Linkedin, Globe, X, Plus, Trash2, Link as LinkIcon, Briefcase } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const SeekerProfile = () => {
+    const { user } = useAuth();
     const [isEditing, setIsEditing] = useState(false);
-    const [profile, setProfile] = useState({
+    const [profile, setProfile] = useStoredState(`amdox_seeker_profile_${user.email.toLowerCase()}`, seekerProfileFor(user, {
         name: "Alex Morgan",
         headline: "Senior Full Stack Engineer | React & Node.js Specialist",
         location: "San Francisco, CA",
@@ -47,7 +51,7 @@ const SeekerProfile = () => {
                 tech: ["Node.js", "Express", "MongoDB"]
             }
         ]
-    });
+    }));
 
     const addExperience = () => {
         setProfile({
@@ -95,7 +99,7 @@ const SeekerProfile = () => {
                 <button
                     onClick={() => setIsEditing(!isEditing)}
                     className={`px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 transition-all shadow-sm ${isEditing
-                        ? 'bg-green-600 text-white hover:bg-green-700'
+                        ? 'bg-primary text-white hover:bg-primary-strong'
                         : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
                         }`}
                 >
@@ -137,14 +141,14 @@ const SeekerProfile = () => {
                                         type="text"
                                         value={profile.name}
                                         onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                                        className="w-full p-2 text-center text-xl font-black text-slate-900 border-b border-slate-200 focus:border-green-600 outline-none bg-transparent uppercase tracking-tight"
+                                        className="w-full p-2 text-center text-xl font-black text-slate-900 border-b border-slate-200 focus:border-brand-600 outline-none bg-transparent uppercase tracking-tight"
                                         placeholder="YOUR NAME"
                                     />
                                     <input
                                         type="text"
                                         value={profile.headline}
                                         onChange={(e) => setProfile({ ...profile, headline: e.target.value })}
-                                        className="w-full p-2 text-center text-xs font-bold text-slate-500 border-b border-slate-200 focus:border-green-600 outline-none bg-transparent"
+                                        className="w-full p-2 text-center text-xs font-bold text-slate-500 border-b border-slate-200 focus:border-brand-600 outline-none bg-transparent"
                                         placeholder="Professional Headline"
                                     />
                                 </div>
@@ -163,7 +167,7 @@ const SeekerProfile = () => {
                                     <input
                                         value={profile.location}
                                         onChange={(e) => setProfile({ ...profile, location: e.target.value })}
-                                        className="flex-1 border-b border-slate-200 focus:border-green-600 outline-none bg-transparent py-1"
+                                        className="flex-1 border-b border-slate-200 focus:border-brand-600 outline-none bg-transparent py-1"
                                         placeholder="Location"
                                     />
                                 ) : (
@@ -176,7 +180,7 @@ const SeekerProfile = () => {
                                     <input
                                         value={profile.email}
                                         onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                                        className="flex-1 border-b border-slate-200 focus:border-green-600 outline-none bg-transparent py-1"
+                                        className="flex-1 border-b border-slate-200 focus:border-brand-600 outline-none bg-transparent py-1"
                                         placeholder="Email"
                                     />
                                 ) : (
@@ -199,11 +203,11 @@ const SeekerProfile = () => {
                                                     ...profile,
                                                     socials: { ...profile.socials, [social.key]: e.target.value }
                                                 })}
-                                                className="flex-1 border-b border-slate-200 focus:border-green-600 outline-none bg-transparent py-1"
+                                                className="flex-1 border-b border-slate-200 focus:border-brand-600 outline-none bg-transparent py-1"
                                                 placeholder={`${social.label} URL`}
                                             />
                                         ) : (
-                                            <a href={`https://${profile.socials[social.key]}`} target="_blank" rel="noreferrer" className="hover:text-green-600 hover:underline truncate">
+                                            <a href={`https://${profile.socials[social.key]}`} target="_blank" rel="noreferrer" className="hover:text-brand-600 hover:underline truncate">
                                                 {profile.socials[social.key]}
                                             </a>
                                         )}
@@ -216,7 +220,7 @@ const SeekerProfile = () => {
                     {/* Skills Section */}
                     <div className="bg-white rounded-[32px] shadow-sm border border-slate-200 p-8">
                         <h3 className="font-black text-slate-900 mb-6 flex items-center gap-2 uppercase tracking-tight text-sm">
-                            <Briefcase className="w-4 h-4 text-green-600" />
+                            <Briefcase className="w-4 h-4 text-brand-600" />
                             Tech Stack
                         </h3>
                         {isEditing ? (
@@ -241,7 +245,7 @@ const SeekerProfile = () => {
                                     <input
                                         type="text"
                                         placeholder="ADD SKILL..."
-                                        className="flex-1 px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold focus:border-green-600 outline-none uppercase"
+                                        className="flex-1 px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold focus:border-brand-600 outline-none uppercase"
                                         onKeyDown={(e) => {
                                             if (e.key === 'Enter') {
                                                 e.preventDefault();
@@ -252,7 +256,7 @@ const SeekerProfile = () => {
                                             }
                                         }}
                                     />
-                                    <button className="p-2 bg-slate-900 text-white rounded-xl hover:bg-green-600 transition-colors">
+                                    <button className="p-2 bg-slate-900 text-white rounded-xl hover:bg-primary hover:text-white transition-colors">
                                         <Plus className="w-4 h-4" />
                                     </button>
                                 </div>
@@ -279,7 +283,7 @@ const SeekerProfile = () => {
                                 value={profile.about}
                                 onChange={(e) => setProfile({ ...profile, about: e.target.value })}
                                 rows={4}
-                                className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:border-green-600 outline-none resize-none font-medium text-slate-600 text-sm"
+                                className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:border-brand-600 outline-none resize-none font-medium text-slate-600 text-sm"
                             />
                         ) : (
                             <p className="text-slate-500 leading-relaxed font-medium">
@@ -293,7 +297,7 @@ const SeekerProfile = () => {
                         <div className="flex items-center justify-between mb-8">
                             <h2 className="text-lg font-black text-slate-900 uppercase tracking-tight">Experience</h2>
                             {isEditing && (
-                                <button onClick={addExperience} className="text-[10px] font-bold text-green-600 hover:text-green-700 flex items-center gap-1 uppercase tracking-widest">
+                                <button onClick={addExperience} className="text-[10px] font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1 uppercase tracking-widest">
                                     <Plus className="w-4 h-4" /> Add Role
                                 </button>
                             )}
@@ -308,7 +312,7 @@ const SeekerProfile = () => {
                                         exit={{ opacity: 0, height: 0 }}
                                         className="relative pl-8 border-l-2 border-slate-100 last:border-0"
                                     >
-                                        <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-green-100 border-2 border-white"></div>
+                                        <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-100 border-2 border-white"></div>
                                         {isEditing ? (
                                             <div className="bg-slate-50 p-6 rounded-2xl space-y-4 relative group border border-slate-200">
                                                 <button
@@ -359,7 +363,7 @@ const SeekerProfile = () => {
                                         ) : (
                                             <div>
                                                 <h3 className="font-bold text-slate-900 text-lg">{exp.role}</h3>
-                                                <div className="text-xs font-bold text-green-600 mb-2 uppercase tracking-wide">{exp.company} • {exp.duration}</div>
+                                                <div className="text-xs font-bold text-brand-600 mb-2 uppercase tracking-wide">{exp.company} • {exp.duration}</div>
                                                 <p className="text-slate-500 text-sm leading-relaxed font-medium">{exp.description}</p>
                                             </div>
                                         )}
@@ -374,7 +378,7 @@ const SeekerProfile = () => {
                         <div className="flex items-center justify-between mb-8">
                             <h2 className="text-lg font-black text-slate-900 uppercase tracking-tight">Featured Projects</h2>
                             {isEditing && (
-                                <button onClick={addProject} className="text-[10px] font-bold text-green-600 hover:text-green-700 flex items-center gap-1 uppercase tracking-widest">
+                                <button onClick={addProject} className="text-[10px] font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1 uppercase tracking-widest">
                                     <Plus className="w-4 h-4" /> Add Project
                                 </button>
                             )}
@@ -387,7 +391,7 @@ const SeekerProfile = () => {
                                         initial={{ opacity: 0, scale: 0.95 }}
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0, scale: 0.95 }}
-                                        className="group bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-green-200 transition-colors relative"
+                                        className="group bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-brand-200 transition-colors relative"
                                     >
                                         {isEditing ? (
                                             <div className="space-y-4">
@@ -420,10 +424,10 @@ const SeekerProfile = () => {
                                             <>
                                                 <div className="flex items-start justify-between">
                                                     <div>
-                                                        <h3 className="font-bold text-slate-900 mb-2 group-hover:text-green-600 transition-colors uppercase tracking-tight">{project.name}</h3>
+                                                        <h3 className="font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors uppercase tracking-tight">{project.name}</h3>
                                                         <p className="text-sm text-slate-500 font-medium mb-4">{project.description}</p>
                                                     </div>
-                                                    <LinkIcon className="w-5 h-5 text-slate-400 group-hover:text-green-600 transition-colors" />
+                                                    <LinkIcon className="w-5 h-5 text-slate-400 group-hover:text-brand-600 transition-colors" />
                                                 </div>
                                                 <div className="flex flex-wrap gap-2">
                                                     {project.tech.map((tech, i) => (

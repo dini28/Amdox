@@ -1,77 +1,40 @@
 import { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
 import JobSlideOver from '../components/JobSlideOver';
-import { useJobContext } from '../context/JobContext';
+import { DashboardContainer } from '../components/dashboard/common/DashboardContainer';
+import RecentUpdates from '../components/dashboard/common/RecentUpdates';
+import RecommendedJobs from '../components/dashboard/seeker/RecommendedJobs';
+import SeekerApplications from '../components/dashboard/seeker/SeekerApplications';
+import SeekerBrowse from '../components/dashboard/seeker/SeekerBrowse';
 import SeekerHeader from '../components/dashboard/seeker/SeekerHeader';
 import SeekerStats from '../components/dashboard/seeker/SeekerStats';
-import SeekerBrowse from '../components/dashboard/seeker/SeekerBrowse';
-import SeekerApplications from '../components/dashboard/seeker/SeekerApplications';
-import SeekerProfile from '../components/dashboard/seeker/SeekerProfile';
-import SeekerActivityFeed from '../components/dashboard/seeker/SeekerActivityFeed';
-import SeekerQuickActions from '../components/dashboard/seeker/SeekerQuickActions';
-import SeekerAnalytics from '../components/dashboard/seeker/SeekerAnalytics';
-import { DashboardContainer } from '../components/dashboard/common/DashboardContainer';
+import { useTabParam } from '../hooks/useTabParam';
 
 const JobSeekerDashboard = () => {
-    const { user, jobs: allJobs } = useJobContext();
-    const appliedJobs = allJobs.filter(job => user.appliedJobs.includes(job.id));
-
-    const [activeTab, setActiveTab] = useState('browse');
+    const [activeTab, setActiveTab] = useTabParam(['overview', 'jobs', 'applications']);
     const [selectedJob, setSelectedJob] = useState(null);
+    const showJobs = () => setActiveTab('jobs');
+    const showApplications = () => setActiveTab('applications');
 
     return (
         <DashboardContainer>
+            <SeekerHeader activeTab={activeTab} setActiveTab={setActiveTab} />
 
-            {/* Header Section */}
-            <SeekerHeader
-                user={user}
-                activeTab={activeTab}
-                setActiveTab={setActiveTab}
-            />
-
-            {/* Stats Grid */}
-            <SeekerStats appliedCount={appliedJobs.length} />
-
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-                {/* Main Content Area (2/3) */}
-                <div className="xl:col-span-2 space-y-8">
-                    {activeTab === 'dashboard' && (
-                        <SeekerActivityFeed />
-                    )}
-
-                    <div className="min-h-[500px]">
-                        <AnimatePresence mode="wait">
-                            {activeTab === 'browse' ? (
-                                <SeekerBrowse
-                                    key="browse"
-                                    onJobClick={setSelectedJob}
-                                />
-                            ) : activeTab === 'applications' ? (
-                                <SeekerApplications
-                                    key="applications"
-                                    appliedJobs={appliedJobs}
-                                    onJobClick={setSelectedJob}
-                                    onInitSearch={() => setActiveTab('browse')}
-                                />
-                            ) : activeTab === 'profile' ? (
-                                <SeekerProfile key="profile" />
-                            ) : null}
-                        </AnimatePresence>
+            {activeTab === 'overview' && (
+                <>
+                    <SeekerStats onViewApplications={showApplications} />
+                    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+                        <div className="xl:col-span-2 space-y-6 min-w-0">
+                            <SeekerApplications limit={3} onJobClick={setSelectedJob} onFindJobs={showJobs} onViewAll={showApplications} />
+                            <RecommendedJobs onJobClick={setSelectedJob} onViewAll={showJobs} />
+                        </div>
+                        <RecentUpdates />
                     </div>
-                </div>
+                </>
+            )}
+            {activeTab === 'jobs' && <SeekerBrowse onJobClick={setSelectedJob} />}
+            {activeTab === 'applications' && <SeekerApplications onJobClick={setSelectedJob} onFindJobs={showJobs} />}
 
-                {/* Sidebar Widgets (1/3) */}
-                <div className="space-y-8">
-                    <SeekerAnalytics />
-                    <SeekerQuickActions />
-                </div>
-            </div>
-
-            <JobSlideOver
-                job={selectedJob}
-                isOpen={!!selectedJob}
-                onClose={() => setSelectedJob(null)}
-            />
+            <JobSlideOver job={selectedJob} isOpen={!!selectedJob} onClose={() => setSelectedJob(null)} />
         </DashboardContainer>
     );
 };

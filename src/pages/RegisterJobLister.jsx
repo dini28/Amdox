@@ -45,14 +45,14 @@ const RegisterJobLister = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 py-12">
+        <div className="min-h-screen bg-page flex items-center justify-center p-4 py-12">
             <div className="max-w-3xl w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
                 <div className="p-8 md:p-12 lg:p-16">
 
                     <div className="text-center mb-10">
                         <Link to="/" className="inline-block mb-6">
-                            <h2 className="text-2xl font-black tracking-tighter text-emerald-900">
-                                AMDOX<span className="text-emerald-500">.</span>
+                            <h2 className="text-2xl font-black tracking-tighter text-brand-900">
+                                AMDOX<span className="text-brand-600">.</span>
                             </h2>
                         </Link>
                         <h1 className="text-3xl font-bold text-slate-900 mb-3">Employer Registration</h1>
@@ -77,7 +77,7 @@ const RegisterJobLister = () => {
                                             onChange={handleChange}
                                             required
                                             type="text"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="Sarah"
                                         />
                                     </div>
@@ -92,7 +92,7 @@ const RegisterJobLister = () => {
                                             onChange={handleChange}
                                             required
                                             type="text"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="Connor"
                                         />
                                     </div>
@@ -110,7 +110,7 @@ const RegisterJobLister = () => {
                                             onChange={handleChange}
                                             required
                                             type="email"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="sarah@company.com"
                                         />
                                     </div>
@@ -125,7 +125,7 @@ const RegisterJobLister = () => {
                                             onChange={handleChange}
                                             required
                                             type="text"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="HR Manager"
                                         />
                                     </div>
@@ -142,7 +142,7 @@ const RegisterJobLister = () => {
                                         onChange={handleChange}
                                         required
                                         type="password"
-                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                         placeholder="••••••••"
                                     />
                                 </div>
@@ -166,7 +166,7 @@ const RegisterJobLister = () => {
                                             onChange={handleChange}
                                             required
                                             type="text"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="Acme Corp"
                                         />
                                     </div>
@@ -180,7 +180,7 @@ const RegisterJobLister = () => {
                                             value={formData.website}
                                             onChange={handleChange}
                                             type="url"
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                             placeholder="https://acme.com"
                                         />
                                     </div>
@@ -194,7 +194,7 @@ const RegisterJobLister = () => {
                                         name="industry"
                                         value={formData.industry}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium appearance-none"
+                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium appearance-none"
                                     >
                                         <option value="">Select Industry</option>
                                         <option value="tech">Technology</option>
@@ -212,7 +212,7 @@ const RegisterJobLister = () => {
                                             name="companySize"
                                             value={formData.companySize}
                                             onChange={handleChange}
-                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium appearance-none"
+                                            className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium appearance-none"
                                         >
                                             <option value="">Select Size</option>
                                             <option value="1-10">1-10 Employees</option>
@@ -233,7 +233,7 @@ const RegisterJobLister = () => {
                                         value={formData.headquarters}
                                         onChange={handleChange}
                                         type="text"
-                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+                                        className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium"
                                         placeholder="San Francisco, CA"
                                     />
                                 </div>
@@ -246,7 +246,7 @@ const RegisterJobLister = () => {
                                     value={formData.description}
                                     onChange={handleChange}
                                     rows="4"
-                                    className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium resize-none"
+                                    className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all font-medium resize-none"
                                     placeholder="Briefly describe what your company does..."
                                 ></textarea>
                             </div>
@@ -263,7 +263,7 @@ const RegisterJobLister = () => {
                                 {isLoading ? 'Creating Employer Account...' : 'Create Employer Account'}
                             </Button>
                             <p className="text-center mt-6 text-sm text-slate-500">
-                                Already have an account? <Link to="/login" className="text-emerald-600 font-bold hover:underline">Sign In</Link>
+                                Already have an account? <Link to="/login" className="text-brand-600 font-bold hover:underline">Sign In</Link>
                             </p>
                         </div>
 

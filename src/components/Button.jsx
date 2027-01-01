@@ -19,12 +19,12 @@ const Button = ({
     const baseStyles = "inline-flex items-center justify-center font-bold gap-2 transition-all duration-300 rounded-xl focus:outline-none rounded-2xl group";
 
     const variants = {
-        primary: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-lg shadow-emerald-600/20",
-        secondary: "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200",
-        dark: "bg-gray-900 text-white hover:bg-emerald-600 shadow-lg shadow-emerald-900/20",
-        outline: "border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 bg-transparent",
-        text: "text-emerald-600 hover:text-emerald-700",
-        ghost: "text-white hover:text-emerald-600 bg-transparent"
+        primary: "bg-primary text-white hover:bg-primary-strong shadow-lg shadow-brand-600/20",
+        secondary: "bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200",
+        dark: "bg-gray-900 text-white hover:bg-primary hover:text-white shadow-lg shadow-brand-900/20",
+        outline: "border-2 border-brand-600 text-brand-600 hover:bg-brand-50 bg-transparent",
+        text: "text-brand-600 hover:text-brand-700",
+        ghost: "text-white hover:text-brand-600 bg-transparent"
     };
 
     const sizes = {

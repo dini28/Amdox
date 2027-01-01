@@ -2,56 +2,22 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
     Search, Bell, User, Settings,
-    FileText, TrendingUp, Clock, Sparkles,
+    FileText, Clock, Sparkles,
     Command, Plus, CheckCircle, ChevronDown,
     Calendar, Bookmark, Menu, X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import logo_b from '../assets/logo_b.svg';
-
-const useJobContext = () => ({
-    user: { name: 'Sarah Johnson', role: 'Senior Developer', level: 12 },
-    notifications: [
-        {
-            id: 1,
-            read: false,
-            title: 'Application Update',
-            message: 'Your application was reviewed',
-            time: '5m ago',
-            type: 'success'
-        },
-        {
-            id: 2,
-            read: false,
-            title: 'New Job Match',
-            message: 'Senior Developer position available',
-            time: '1h ago',
-            type: 'info'
-        },
-        {
-            id: 3,
-            read: false,
-            title: 'Interview Scheduled',
-            message: 'Interview set for tomorrow at 2 PM',
-            time: '3h ago',
-            type: 'warning'
-        },
-        {
-            id: 4,
-            read: true,
-            title: 'Profile Viewed',
-            message: 'A recruiter viewed your profile',
-            time: '1d ago',
-            type: 'info'
-        },
-    ]
-});
+import { useAuth } from '../context/AuthContext';
+import { useJobContext } from '../context/JobContext';
+import Button from './Button';
 
 const Header = () => {
-    const { user, notifications } = useJobContext();
+    const { user, notifications, markNotificationRead } = useJobContext();
+    const { isAuthenticated, logout } = useAuth();
     const navigate = useNavigate();
     const location = useLocation(); // context-aware
-    const isEmployer = ['/dashboard/employer', '/profile/employer', '/employer', '/candidates'].some(path => location.pathname.startsWith(path));
+    const isEmployer = isAuthenticated ? user.role === 'employer' : ['/dashboard/employer', '/profile/employer', '/employer', '/candidates'].some(path => location.pathname.startsWith(path));
     const [isScrolled, setIsScrolled] = useState(false);
     // ... rest of state
     const [showNotifications, setShowNotifications] = useState(false);
@@ -100,6 +66,21 @@ const Header = () => {
         return () => document.removeEventListener('keydown', handleKeyDown);
     }, []);
 
+    const roleLabel = isEmployer ? (user.position || 'Employer') : (user.headline || 'Job Seeker');
+    const initials = user.name.split(' ').filter(Boolean).map(part => part[0]).slice(0, 2).join('').toUpperCase();
+
+    const handleSignOut = () => {
+        setShowUserMenu(false);
+        setShowMobileMenu(false);
+        logout();
+        navigate('/login');
+    };
+
+    const openNotifications = () => {
+        setShowNotifications(false);
+        navigate(`/messages/${user.role}?tab=notifications`);
+    };
+
     const unreadCount = notifications.filter(n => !n.read).length;
 
     const seekerItems = [
@@ -127,9 +108,8 @@ const Header = () => {
 
     const userMenuItems = [
         { icon: User, label: 'My Profile', path: isEmployer ? '/profile/employer' : '/profile/seeker' },
-        { icon: FileText, label: 'Applications', path: isEmployer ? '/dashboard/employer' : '/dashboard/seeker' },
-        { icon: Bookmark, label: 'Saved Jobs', path: '/saved' },
-        { icon: TrendingUp, label: 'Career Insights', path: '/dashboard/seeker' },
+        { icon: FileText, label: isEmployer ? 'Employer Hub' : 'Applications', path: isEmployer ? '/dashboard/employer' : '/dashboard/seeker' },
+        { icon: Bookmark, label: isEmployer ? 'Saved Candidates' : 'Saved Jobs', path: '/saved' },
         { icon: Settings, label: 'Settings', path: '/settings' },
     ];
 
@@ -166,15 +146,15 @@ const Header = () => {
                                 to={item.path}
                                 onClick={() => setActiveNav(item.path)}
                                 className={`px-5 py-2.5 text-sm font-semibold rounded-xl transition-all ${item.special
-                                    ? 'bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg shadow-green-500/30 hover:from-green-600 hover:to-green-700'
+                                    ? 'bg-gradient-to-r from-primary to-primary-strong text-white shadow-lg shadow-brand-500/30 hover:from-primary-strong hover:to-primary-strong'
                                     : activeNav === item.path
-                                        ? 'text-green-600 bg-green-50 '
-                                        : 'text-gray-600 hover:text-green-600 hover:bg-gray-50'
+                                        ? 'text-brand-600 bg-brand-50 '
+                                        : 'text-gray-600 hover:text-brand-600 hover:bg-gray-50'
                                     }`}
                             >
                                 {item.label}
                                 {item.badge && !item.special && (
-                                    <span className="ml-2 px-2 py-0.5 text-[10px] font-bold bg-green-100 text-green-700 rounded-full">{item.badge}</span>
+                                    <span className="ml-2 px-2 py-0.5 text-[10px] font-bold bg-brand-100 text-brand-700 rounded-full">{item.badge}</span>
                                 )}
                             </Link>
                         ))}
@@ -182,15 +162,21 @@ const Header = () => {
                 </div>
 
                 <div className="flex items-center gap-2 md:gap-4">
+                    {!isAuthenticated && (
+                        <Button to="/login" state={{ from: location.pathname }} variant="dark" size="sm">
+                            Login
+                        </Button>
+                    )}
+
                     {/* Notifications */}
-                    <div className="relative" ref={notifRef}>
+                    <div className={isAuthenticated ? "relative" : "hidden"} ref={notifRef}>
                         <button
                             onClick={() => setShowNotifications(!showNotifications)}
-                            className="relative p-2 md:p-3 rounded-xl border border-gray-200 hover:border-green-500 hover:bg-green-50 text-gray-600 hover:text-green-600 transition-all"
+                            className="relative p-2 md:p-3 rounded-xl border border-gray-200 hover:border-brand-600 hover:bg-brand-50 text-gray-600 hover:text-brand-600 transition-all"
                         >
                             <Bell className="w-5 h-5" />
                             {unreadCount > 0 && (
-                                <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg text-[10px] font-bold text-white">
+                                <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 bg-accent rounded-full flex items-center justify-center border-2 border-white shadow-lg text-[10px] font-bold text-ink">
                                     {unreadCount}
                                 </span>
                             )}
@@ -208,10 +194,11 @@ const Header = () => {
                                         return (
                                             <div
                                                 key={notif.id}
-                                                className={`p-5 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-0 ${!notif.read ? 'bg-green-50/50' : ''}`}
+                                                onClick={() => markNotificationRead(notif.id)}
+                                                className={`p-5 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-0 ${!notif.read ? 'bg-brand-50/50' : ''}`}
                                             >
                                                 <div className="flex items-start gap-4">
-                                                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${notif.type === 'success' ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-600'
+                                                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${notif.type === 'success' ? 'bg-brand-100 text-brand-600' : 'bg-gray-100 text-gray-600'
                                                         }`}>
                                                         <NotifIcon className="w-5 h-5" />
                                                     </div>
@@ -221,14 +208,14 @@ const Header = () => {
                                                         <span className="text-xs text-gray-400 mt-2 block">{notif.time}</span>
                                                     </div>
                                                     {!notif.read && (
-                                                        <div className="w-2 h-2 bg-green-500 rounded-full mt-2 shrink-0"></div>
+                                                        <div className="w-2 h-2 bg-primary rounded-full mt-2 shrink-0"></div>
                                                     )}
                                                 </div>
                                             </div>
                                         );
                                     })}
                                 </div>
-                                <button className="w-full py-4 bg-gray-50 text-gray-900 text-sm font-semibold hover:bg-gray-100 transition-all border-t border-gray-200">
+                                <button onClick={openNotifications} className="w-full py-4 bg-gray-50 text-gray-900 text-sm font-semibold hover:bg-gray-100 transition-all border-t border-gray-200">
                                     View All
                                 </button>
                             </div>
@@ -236,31 +223,26 @@ const Header = () => {
                     </div>
 
                     {/* User Menu */}
-                    <div className="relative hidden md:block" ref={userMenuRef}>
+                    <div className={isAuthenticated ? "relative hidden md:block" : "hidden"} ref={userMenuRef}>
                         <button
                             onClick={() => setShowUserMenu(!showUserMenu)}
                             className="flex items-center gap-3 group"
                         >
                             <div className="text-right hidden sm:block">
                                 <p className="text-sm font-semibold text-gray-900">{user.name}</p>
-                                <p className="text-xs text-gray-500 mt-0.5">{user.role}</p>
+                                <p className="text-xs text-gray-500 mt-0.5">{roleLabel}</p>
                             </div>
-                            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-green-500/20">
-                                <span className="text-white font-bold text-sm">SJ</span>
+                            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-primary-strong flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-brand-500/20">
+                                <span className="text-white font-bold text-sm">{initials}</span>
                             </div>
                         </button>
 
                         {showUserMenu && (
                             <div className="absolute right-0 mt-4 w-80 bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden z-50">
-                                <div className="p-6 bg-gradient-to-br from-green-500 to-green-600 text-white">
+                                <div className="p-6 bg-gradient-to-br from-primary to-primary-strong text-white">
                                     <p className="text-xl font-bold">{user.name}</p>
-                                    <p className="text-sm text-green-100 mt-2">{user.role}</p>
-                                    <div className="flex items-center gap-2 mt-4">
-                                        <div className="flex-1 h-2 bg-green-400/30 rounded-full overflow-hidden">
-                                            <div className="h-full w-3/4 bg-white rounded-full"></div>
-                                        </div>
-                                        <span className="text-xs font-semibold">Level {user.level}</span>
-                                    </div>
+                                    <p className="text-sm text-white/80 mt-2">{roleLabel}</p>
+                                    <p className="text-xs text-white/80 mt-1 truncate">{user.email}</p>
                                 </div>
                                 <div className="p-2">
                                     {userMenuItems.map((item) => (
@@ -270,7 +252,7 @@ const Header = () => {
                                                 navigate(item.path);
                                                 setShowUserMenu(false);
                                             }}
-                                            className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-gray-50 text-gray-700 hover:text-green-600 rounded-xl transition-all group"
+                                            className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-gray-50 text-gray-700 hover:text-brand-600 rounded-xl transition-all group"
                                         >
                                             <div className="flex items-center gap-3">
                                                 <item.icon className="w-5 h-5" />
@@ -281,7 +263,7 @@ const Header = () => {
                                     ))}
                                 </div>
                                 <div className="p-3 border-t border-gray-200 bg-gray-50">
-                                    <button className="w-full py-4 text-center text-red-600 text-xs font-bold uppercase tracking-wider hover:bg-red-50 rounded-xl transition-all">
+                                    <button onClick={handleSignOut} className="w-full py-4 text-center text-red-600 text-xs font-bold uppercase tracking-wider hover:bg-red-50 rounded-xl transition-all">
                                         Sign Out
                                     </button>
                                 </div>
@@ -292,7 +274,7 @@ const Header = () => {
                     {/* Mobile Menu Toggle */}
                     <button
                         onClick={() => setShowMobileMenu(!showMobileMenu)}
-                        className="p-2 md:p-3 rounded-xl border border-gray-200 hover:border-green-500 hover:bg-green-50 text-gray-600 hover:text-green-600 lg:hidden transition-all"
+                        className="p-2 md:p-3 rounded-xl border border-gray-200 hover:border-brand-600 hover:bg-brand-50 text-gray-600 hover:text-brand-600 lg:hidden transition-all"
                     >
                         {showMobileMenu ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
@@ -311,13 +293,13 @@ const Header = () => {
                     >
                         <div className="p-4 space-y-4 max-h-[80vh] overflow-y-auto">
                             {/* User Info Mobile */}
-                            <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center shadow-lg shadow-green-500/20">
+                            <div className={`items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 ${isAuthenticated ? 'flex' : 'hidden'}`}>
+                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-strong flex items-center justify-center shadow-lg shadow-brand-500/20">
                                     <span className="text-white font-bold text-lg">{user.name.charAt(0)}</span>
                                 </div>
                                 <div>
                                     <p className="text-sm font-bold text-slate-900">{user.name}</p>
-                                    <p className="text-xs text-slate-500">{user.role}</p>
+                                    <p className="text-xs text-slate-500">{roleLabel}</p>
                                 </div>
                             </div>
 
@@ -332,30 +314,30 @@ const Header = () => {
                                             setShowMobileMenu(false);
                                         }}
                                         className={`flex items-center justify-between p-4 rounded-xl transition-all ${activeNav === item.path
-                                            ? 'bg-green-50 text-green-700 font-bold border border-green-200'
+                                            ? 'bg-brand-50 text-brand-700 font-bold border border-brand-200'
                                             : 'bg-white text-slate-600 font-semibold border border-slate-100 hover:bg-slate-50'
                                             }`}
                                     >
                                         <span>{item.label}</span>
                                         {item.badge && (
-                                            <span className="px-2 py-1 text-[10px] font-bold bg-green-100 text-green-700 rounded-full">
+                                            <span className="px-2 py-1 text-[10px] font-bold bg-brand-100 text-brand-700 rounded-full">
                                                 {item.badge}
                                             </span>
                                         )}
                                         {item.special && (
-                                            <Sparkles className="w-4 h-4 text-green-600" />
+                                            <Sparkles className="w-4 h-4 text-brand-600" />
                                         )}
                                     </Link>
                                 ))}
                             </div>
 
                             {/* Quick Actions Grid */}
-                            <div className="grid grid-cols-2 gap-3 pt-2">
+                            <div className={`grid-cols-2 gap-3 pt-2 ${isAuthenticated ? 'grid' : 'hidden'}`}>
                                 <Link to="/settings" onClick={() => setShowMobileMenu(false)} className="flex items-center justify-center gap-2 p-3 rounded-xl bg-gray-50 border border-gray-100 text-sm font-bold text-gray-600 hover:bg-gray-100">
                                     <Settings className="w-4 h-4" />
                                     <span>Settings</span>
                                 </Link>
-                                <button className="flex items-center justify-center gap-2 p-3 rounded-xl bg-red-50 border border-red-100 text-sm font-bold text-red-600 hover:bg-red-100">
+                                <button onClick={handleSignOut} className="flex items-center justify-center gap-2 p-3 rounded-xl bg-red-50 border border-red-100 text-sm font-bold text-red-600 hover:bg-red-100">
                                     <span>Sign Out</span>
                                 </button>
                             </div>
@@ -371,7 +353,7 @@ const Header = () => {
                     <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-gray-200 overflow-hidden">
                         <div className="p-6 border-b border-gray-200">
                             <div className="flex items-center gap-4">
-                                <Command className="w-6 h-6 text-green-600" />
+                                <Command className="w-6 h-6 text-brand-600" />
                                 <input
                                     type="text"
                                     placeholder="Type a command or search..."
@@ -391,10 +373,10 @@ const Header = () => {
                                         navigate(action.path);
                                         setShowCommandPalette(false);
                                     }}
-                                    className="flex items-center justify-between p-4 bg-gray-50 hover:bg-gradient-to-br hover:from-green-50 hover:to-green-100 hover:border-green-200 rounded-xl transition-all border border-gray-200 group"
+                                    className="flex items-center justify-between p-4 bg-gray-50 hover:bg-gradient-to-br hover:from-brand-50 hover:to-brand-100 hover:border-brand-200 rounded-xl transition-all border border-gray-200 group"
                                 >
                                     <div className="flex items-center gap-3">
-                                        <action.icon className="w-5 h-5 text-gray-600 group-hover:text-green-600 transition-colors" />
+                                        <action.icon className="w-5 h-5 text-gray-600 group-hover:text-brand-600 transition-colors" />
                                         <span className="text-sm font-semibold text-gray-900">{action.label}</span>
                                     </div>
                                     <kbd className="px-2 py-1 bg-white border border-gray-200 rounded text-xs font-bold text-gray-600">

@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { useStoredState } from '../hooks/useStoredState';
+import { companyProfileFor } from '../utils/profileDefaults';
 import {
     Camera,
     Edit2,
@@ -17,8 +20,9 @@ import {
 } from 'lucide-react';
 
 const CompanyProfile = () => {
+    const { user } = useAuth();
     const [isEditing, setIsEditing] = useState(false);
-    const [profile, setProfile] = useState({
+    const [profile, setProfile] = useStoredState(`amdox_company_profile_${user.email.toLowerCase()}`, companyProfileFor(user, {
         name: "TechFlow Solutions",
         tagline: "Building the future of digital workflows",
         location: "San Francisco, CA",
@@ -36,17 +40,12 @@ const CompanyProfile = () => {
             linkedin: "linkedin.com/company/techflow",
             twitter: "twitter.com/techflow"
         }
-    });
-
-    const handleSave = () => {
-        setIsEditing(false);
-        console.log("Saving company profile...", profile);
-    };
+    }));
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 pt-20">
+        <div className="min-h-screen bg-page pb-20 pt-20">
             {/* Banner Section */}
-            <div className="relative h-64 md:h-80 bg-gradient-to-r from-emerald-900 to-emerald-700">
+            <div className="relative h-64 md:h-80 bg-brand-500">
                 <div className="absolute inset-0 opacity-20" style={{
                     backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)',
                     backgroundSize: '30px 30px'
@@ -55,7 +54,7 @@ const CompanyProfile = () => {
                     <button
                         onClick={() => setIsEditing(!isEditing)}
                         className={`px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg ${isEditing
-                            ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                            ? 'bg-primary text-white hover:bg-primary-strong'
                             : 'bg-white text-gray-900 hover:bg-gray-50'
                             }`}
                     >
@@ -86,7 +85,7 @@ const CompanyProfile = () => {
                         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 relative">
                             <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto -mt-20 mb-4">
                                 <div className="w-full h-full rounded-3xl border-4 border-white shadow-md overflow-hidden bg-white relative group flex items-center justify-center">
-                                    <Building2 className="w-16 h-16 text-emerald-600" />
+                                    <Building2 className="w-16 h-16 text-brand-600" />
                                     {isEditing && (
                                         <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
                                             <Camera className="w-6 h-6 text-white" />
@@ -102,14 +101,14 @@ const CompanyProfile = () => {
                                             type="text"
                                             value={profile.name}
                                             onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                                            className="w-full p-2 text-center text-2xl font-bold border-b border-gray-200 focus:border-emerald-600 outline-none bg-transparent"
+                                            className="w-full p-2 text-center text-2xl font-bold border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent"
                                             placeholder="Company Name"
                                         />
                                         <input
                                             type="text"
                                             value={profile.tagline}
                                             onChange={(e) => setProfile({ ...profile, tagline: e.target.value })}
-                                            className="w-full p-2 text-center text-sm text-gray-600 border-b border-gray-200 focus:border-emerald-600 outline-none bg-transparent"
+                                            className="w-full p-2 text-center text-sm text-gray-600 border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent"
                                             placeholder="Company Tagline"
                                         />
                                     </div>
@@ -128,7 +127,7 @@ const CompanyProfile = () => {
                                         <input
                                             value={profile.location}
                                             onChange={(e) => setProfile({ ...profile, location: e.target.value })}
-                                            className="flex-1 border-b border-gray-200 focus:border-emerald-600 outline-none bg-transparent py-1"
+                                            className="flex-1 border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent py-1"
                                             placeholder="HQ Location"
                                         />
                                     ) : (
@@ -141,11 +140,11 @@ const CompanyProfile = () => {
                                         <input
                                             value={profile.website}
                                             onChange={(e) => setProfile({ ...profile, website: e.target.value })}
-                                            className="flex-1 border-b border-gray-200 focus:border-emerald-600 outline-none bg-transparent py-1"
+                                            className="flex-1 border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent py-1"
                                             placeholder="Website URL"
                                         />
                                     ) : (
-                                        <a href={`https://${profile.website}`} target="_blank" rel="noreferrer" className="hover:text-emerald-600 hover:underline truncate">
+                                        <a href={`https://${profile.website}`} target="_blank" rel="noreferrer" className="hover:text-brand-600 hover:underline truncate">
                                             {profile.website}
                                         </a>
                                     )}
@@ -160,7 +159,7 @@ const CompanyProfile = () => {
                         {/* Tech Stack Section */}
                         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
                             <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                                <Target className="w-4 h-4 text-emerald-600" />
+                                <Target className="w-4 h-4 text-brand-600" />
                                 Tech Stack
                             </h3>
                             {isEditing ? (
@@ -185,7 +184,7 @@ const CompanyProfile = () => {
                                         <input
                                             type="text"
                                             placeholder="Add tech..."
-                                            className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:border-emerald-600 outline-none"
+                                            className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:border-brand-600 outline-none"
                                             onKeyDown={(e) => {
                                                 if (e.key === 'Enter') {
                                                     e.preventDefault();
@@ -196,7 +195,7 @@ const CompanyProfile = () => {
                                                 }
                                             }}
                                         />
-                                        <button className="p-2 bg-gray-900 text-white rounded-lg hover:bg-emerald-600 transition-colors">
+                                        <button className="p-2 bg-gray-900 text-white rounded-lg hover:bg-primary hover:text-white transition-colors">
                                             <Plus className="w-4 h-4" />
                                         </button>
                                     </div>
@@ -223,7 +222,7 @@ const CompanyProfile = () => {
                                     value={profile.about}
                                     onChange={(e) => setProfile({ ...profile, about: e.target.value })}
                                     rows={4}
-                                    className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:border-emerald-600 outline-none resize-none"
+                                    className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:border-brand-600 outline-none resize-none"
                                 />
                             ) : (
                                 <p className="text-gray-600 leading-relaxed">
@@ -251,15 +250,15 @@ const CompanyProfile = () => {
                         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8">
                             <div className="flex items-center justify-between mb-6">
                                 <h2 className="text-xl font-bold text-gray-900">Open Positions</h2>
-                                <button className="text-sm font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
+                                <button className="text-sm font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1">
                                     View All <Briefcase className="w-4 h-4" />
                                 </button>
                             </div>
                             <div className="space-y-4">
                                 {[1, 2].map((i) => (
-                                    <div key={i} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-100 hover:border-emerald-200 transition-colors group cursor-pointer">
+                                    <div key={i} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-100 hover:border-brand-200 transition-colors group cursor-pointer">
                                         <div>
-                                            <h4 className="font-bold text-gray-900 group-hover:text-emerald-600 transition-colors">Senior Frontend Engineer</h4>
+                                            <h4 className="font-bold text-gray-900 group-hover:text-brand-600 transition-colors">Senior Frontend Engineer</h4>
                                             <p className="text-sm text-gray-500">Remote • Full-time</p>
                                         </div>
                                         <div className="text-right">

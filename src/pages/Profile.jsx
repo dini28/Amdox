@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { useStoredState } from '../hooks/useStoredState';
+import { seekerProfileFor } from '../utils/profileDefaults';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Camera,
@@ -18,8 +21,9 @@ import {
 } from 'lucide-react';
 
 const Profile = () => {
+    const { user } = useAuth();
     const [isEditing, setIsEditing] = useState(false);
-    const [profile, setProfile] = useState({
+    const [profile, setProfile] = useStoredState(`amdox_seeker_profile_${user.email.toLowerCase()}`, seekerProfileFor(user, {
         name: "Alex Morgan",
         headline: "Senior Full Stack Engineer | React & Node.js Specialist",
         location: "San Francisco, CA",
@@ -62,12 +66,7 @@ const Profile = () => {
                 tech: ["Node.js", "Express", "MongoDB"]
             }
         ]
-    });
-
-    const handleSave = () => {
-        setIsEditing(false);
-        console.log("Saving profile changes...", profile);
-    };
+    }));
 
     const addExperience = () => {
         setProfile({
@@ -104,9 +103,9 @@ const Profile = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 pt-20">
+        <div className="min-h-screen bg-page pb-20 pt-20">
             {/* Banner Section */}
-            <div className="relative h-64 md:h-80 bg-gradient-to-r from-slate-900 to-slate-800">
+            <div className="relative h-64 md:h-80 bg-ink">
                 <div className="absolute inset-0 opacity-20" style={{
                     backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)',
                     backgroundSize: '30px 30px'
@@ -115,7 +114,7 @@ const Profile = () => {
                     <button
                         onClick={() => setIsEditing(!isEditing)}
                         className={`px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg ${isEditing
-                            ? 'bg-green-600 text-white hover:bg-green-700'
+                            ? 'bg-primary text-white hover:bg-primary-strong'
                             : 'bg-white text-gray-900 hover:bg-gray-50'
                             }`}
                     >
@@ -166,14 +165,14 @@ const Profile = () => {
                                             type="text"
                                             value={profile.name}
                                             onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                                            className="w-full p-2 text-center text-2xl font-bold border-b border-gray-200 focus:border-green-600 outline-none bg-transparent"
+                                            className="w-full p-2 text-center text-2xl font-bold border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent"
                                             placeholder="Your Name"
                                         />
                                         <input
                                             type="text"
                                             value={profile.headline}
                                             onChange={(e) => setProfile({ ...profile, headline: e.target.value })}
-                                            className="w-full p-2 text-center text-sm text-gray-600 border-b border-gray-200 focus:border-green-600 outline-none bg-transparent"
+                                            className="w-full p-2 text-center text-sm text-gray-600 border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent"
                                             placeholder="Professional Headline"
                                         />
                                     </div>
@@ -192,7 +191,7 @@ const Profile = () => {
                                         <input
                                             value={profile.location}
                                             onChange={(e) => setProfile({ ...profile, location: e.target.value })}
-                                            className="flex-1 border-b border-gray-200 focus:border-green-600 outline-none bg-transparent py-1"
+                                            className="flex-1 border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent py-1"
                                             placeholder="Location"
                                         />
                                     ) : (
@@ -205,7 +204,7 @@ const Profile = () => {
                                         <input
                                             value={profile.email}
                                             onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                                            className="flex-1 border-b border-gray-200 focus:border-green-600 outline-none bg-transparent py-1"
+                                            className="flex-1 border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent py-1"
                                             placeholder="Email"
                                         />
                                     ) : (
@@ -228,11 +227,11 @@ const Profile = () => {
                                                         ...profile,
                                                         socials: { ...profile.socials, [social.key]: e.target.value }
                                                     })}
-                                                    className="flex-1 border-b border-gray-200 focus:border-green-600 outline-none bg-transparent py-1"
+                                                    className="flex-1 border-b border-gray-200 focus:border-brand-600 outline-none bg-transparent py-1"
                                                     placeholder={`${social.label} URL`}
                                                 />
                                             ) : (
-                                                <a href={`https://${profile.socials[social.key]}`} target="_blank" rel="noreferrer" className="hover:text-green-600 hover:underline truncate">
+                                                <a href={`https://${profile.socials[social.key]}`} target="_blank" rel="noreferrer" className="hover:text-brand-600 hover:underline truncate">
                                                     {profile.socials[social.key]}
                                                 </a>
                                             )}
@@ -245,7 +244,7 @@ const Profile = () => {
                         {/* Skills Section */}
                         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
                             <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                                <Briefcase className="w-4 h-4 text-green-600" />
+                                <Briefcase className="w-4 h-4 text-brand-600" />
                                 Tech Stack
                             </h3>
                             {isEditing ? (
@@ -270,7 +269,7 @@ const Profile = () => {
                                         <input
                                             type="text"
                                             placeholder="Add skill..."
-                                            className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:border-green-600 outline-none"
+                                            className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:border-brand-600 outline-none"
                                             onKeyDown={(e) => {
                                                 if (e.key === 'Enter') {
                                                     e.preventDefault();
@@ -281,7 +280,7 @@ const Profile = () => {
                                                 }
                                             }}
                                         />
-                                        <button className="p-2 bg-gray-900 text-white rounded-lg hover:bg-green-600 transition-colors">
+                                        <button className="p-2 bg-gray-900 text-white rounded-lg hover:bg-primary hover:text-white transition-colors">
                                             <Plus className="w-4 h-4" />
                                         </button>
                                     </div>
@@ -308,7 +307,7 @@ const Profile = () => {
                                     value={profile.about}
                                     onChange={(e) => setProfile({ ...profile, about: e.target.value })}
                                     rows={4}
-                                    className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:border-green-600 outline-none resize-none"
+                                    className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:border-brand-600 outline-none resize-none"
                                 />
                             ) : (
                                 <p className="text-gray-600 leading-relaxed">
@@ -322,7 +321,7 @@ const Profile = () => {
                             <div className="flex items-center justify-between mb-6">
                                 <h2 className="text-xl font-bold text-gray-900">Experience</h2>
                                 {isEditing && (
-                                    <button onClick={addExperience} className="text-sm font-bold text-green-600 hover:text-green-700 flex items-center gap-1">
+                                    <button onClick={addExperience} className="text-sm font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1">
                                         <Plus className="w-4 h-4" /> Add Role
                                     </button>
                                 )}
@@ -337,7 +336,7 @@ const Profile = () => {
                                             exit={{ opacity: 0, height: 0 }}
                                             className="relative pl-8 border-l-2 border-gray-100 last:border-0"
                                         >
-                                            <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-green-100 border-2 border-white"></div>
+                                            <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-100 border-2 border-white"></div>
                                             {isEditing ? (
                                                 <div className="bg-gray-50 p-6 rounded-2xl space-y-4 relative group">
                                                     <button
@@ -388,7 +387,7 @@ const Profile = () => {
                                             ) : (
                                                 <div>
                                                     <h3 className="font-bold text-gray-900">{exp.role}</h3>
-                                                    <div className="text-sm font-medium text-green-600 mb-2">{exp.company} • {exp.duration}</div>
+                                                    <div className="text-sm font-medium text-brand-600 mb-2">{exp.company} • {exp.duration}</div>
                                                     <p className="text-gray-600 text-sm leading-relaxed">{exp.description}</p>
                                                 </div>
                                             )}
@@ -403,7 +402,7 @@ const Profile = () => {
                             <div className="flex items-center justify-between mb-6">
                                 <h2 className="text-xl font-bold text-gray-900">Featured Projects</h2>
                                 {isEditing && (
-                                    <button onClick={addProject} className="text-sm font-bold text-green-600 hover:text-green-700 flex items-center gap-1">
+                                    <button onClick={addProject} className="text-sm font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1">
                                         <Plus className="w-4 h-4" /> Add Project
                                     </button>
                                 )}
@@ -416,7 +415,7 @@ const Profile = () => {
                                             initial={{ opacity: 0, scale: 0.95 }}
                                             animate={{ opacity: 1, scale: 1 }}
                                             exit={{ opacity: 0, scale: 0.95 }}
-                                            className="group bg-gray-50 rounded-2xl p-6 border border-gray-100 hover:border-green-200 transition-colors relative"
+                                            className="group bg-gray-50 rounded-2xl p-6 border border-gray-100 hover:border-brand-200 transition-colors relative"
                                         >
                                             {isEditing ? (
                                                 <div className="space-y-4">
@@ -449,10 +448,10 @@ const Profile = () => {
                                                 <>
                                                     <div className="flex items-start justify-between">
                                                         <div>
-                                                            <h3 className="font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors">{project.name}</h3>
+                                                            <h3 className="font-bold text-gray-900 mb-2 group-hover:text-brand-600 transition-colors">{project.name}</h3>
                                                             <p className="text-sm text-gray-600 mb-4">{project.description}</p>
                                                         </div>
-                                                        <LinkIcon className="w-5 h-5 text-gray-400 group-hover:text-green-600 transition-colors" />
+                                                        <LinkIcon className="w-5 h-5 text-gray-400 group-hover:text-brand-600 transition-colors" />
                                                     </div>
                                                     <div className="flex flex-wrap gap-2">
                                                         {project.tech.map((tech, i) => (

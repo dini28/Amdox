@@ -7,7 +7,7 @@ const StatCard = ({ icon: Icon, label, value, trend, trendUp }) => (
                 <Icon className="w-4 h-4" />
             </div>
             {trend && (
-                <span className={`text-[10px] font-bold px-2 py-1 rounded-md ${trendUp ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                <span className={`text-[10px] font-bold px-2 py-1 rounded-md ${trendUp ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-red-700'}`}>
                     {trend}
                 </span>
             )}

@@ -2,7 +2,7 @@ import { Building2, Globe, ArrowRight } from 'lucide-react';
 
 const AboutContact = () => {
     return (
-        <section className="py-24 bg-gray-50">
+        <section className="py-24 bg-page">
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
                 <div className="grid lg:grid-cols-2 gap-16">
                     <div className="space-y-8">
@@ -13,7 +13,7 @@ const AboutContact = () => {
 
                         <div className="space-y-6">
                             <div className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-start gap-4">
-                                <div className="w-12 h-12 bg-green-50 text-green-600 rounded-xl flex items-center justify-center shrink-0">
+                                <div className="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center shrink-0">
                                     <Building2 className="w-6 h-6" />
                                 </div>
                                 <div>
@@ -22,7 +22,7 @@ const AboutContact = () => {
                                 </div>
                             </div>
                             <div className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-start gap-4">
-                                <div className="w-12 h-12 bg-green-50 text-green-600 rounded-xl flex items-center justify-center shrink-0">
+                                <div className="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center shrink-0">
                                     <Globe className="w-6 h-6" />
                                 </div>
                                 <div>
@@ -38,22 +38,22 @@ const AboutContact = () => {
                             <div className="grid sm:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     <label className="text-sm font-semibold text-gray-700">First Name</label>
-                                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-500 focus:ring-0 transition-all outline-none" placeholder="John" />
+                                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-600 focus:ring-0 transition-all outline-none" placeholder="John" />
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-sm font-semibold text-gray-700">Last Name</label>
-                                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-500 focus:ring-0 transition-all outline-none" placeholder="Doe" />
+                                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-600 focus:ring-0 transition-all outline-none" placeholder="Doe" />
                                 </div>
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Email Address</label>
-                                <input type="email" className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-500 focus:ring-0 transition-all outline-none" placeholder="john@company.com" />
+                                <input type="email" className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-600 focus:ring-0 transition-all outline-none" placeholder="john@company.com" />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Message</label>
-                                <textarea rows="4" className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-500 focus:ring-0 transition-all outline-none resize-none" placeholder="How can we help you?"></textarea>
+                                <textarea rows="4" className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-brand-600 focus:ring-0 transition-all outline-none resize-none" placeholder="How can we help you?"></textarea>
                             </div>
-                            <button type="button" className="w-full py-4 bg-gray-900 hover:bg-green-600 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 group">
+                            <button type="button" className="w-full py-4 bg-gray-900 hover:bg-primary hover:text-white text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 group">
                                 Send Message
                                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </button>

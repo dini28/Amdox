@@ -6,8 +6,8 @@ import success from '../../assets/About/success.jpg';
 const AboutHero = () => {
     return (
         <>
-            <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-green-50/30 overflow-hidden px-4 py-24">
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-green-50/30 opacity-70"></div>
+            <section className="relative min-h-screen flex items-center justify-center bg-page overflow-hidden px-4 py-24">
+                <div className="absolute inset-0 bg-page opacity-70"></div>
                 {/* Grid Pattern */}
                 <div className="absolute inset-0 opacity-[0.03]" style={{
                     backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(0 0 0) 1px, transparent 0)',
@@ -23,7 +23,7 @@ const AboutHero = () => {
                                 className="text-5xl md:text-7xl font-bold text-gray-900 tracking-tight leading-[1.1] mb-8"
                             >
                                 Redefining the <br />
-                                <span className="bg-gradient-to-r from-green-600 to-green-500 bg-clip-text text-transparent">
+                                <span className="text-brand-600">
                                     Future of Hiring
                                 </span>
                             </motion.h1>
@@ -48,7 +48,7 @@ const AboutHero = () => {
                                 <div className="space-y-4 translate-y-8">
                                     <div className="p-6 bg-white rounded-2xl shadow-xl border border-gray-100">
                                         <div className="flex items-center gap-4">
-                                            <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mb-4 text-green-600">
+                                            <div className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center mb-4 text-brand-600">
                                                 <Globe className="w-5 h-5" />
                                             </div>
                                             <p className="font-bold text-gray-900">Global Reach</p>
@@ -63,20 +63,20 @@ const AboutHero = () => {
                                     <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-lg">
                                         <img src={success} className="w-full h-full object-cover" alt="Meeting" />
                                     </div>
-                                    <div className="p-6 bg-green-600 text-white rounded-2xl shadow-xl">
+                                    <div className="p-6 bg-primary text-white rounded-2xl shadow-xl">
                                         <div className="font-bold text-3xl mb-1">98%</div>
-                                        <div className="text-green-100 text-sm">Successful match rate across all industries</div>
+                                        <div className="text-white/80 text-sm">Successful match rate across all industries</div>
                                     </div>
                                 </div>
                             </div>
                             {/* Background Blobs */}
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-green-500/20 to-emerald-500/20 rounded-full blur-3xl -z-10"></div>
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-primary/50 to-accent/50 rounded-full blur-3xl -z-10"></div>
                         </motion.div>
                     </div>
                 </div>
             </section>
 
-            <section className="py-20 bg-black text-white">
+            <section className="py-20 bg-ink text-white">
                 <div className="max-w-7xl mx-auto px-6 lg:px-8">
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
                         {[

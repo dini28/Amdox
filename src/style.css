@@ -1,15 +1,59 @@
 @import "tailwindcss";
 
+@theme {
+    /* Ocean Breeze palette */
+    --color-page: #E3F2FF;           /* page background */
+    --color-primary: #004EE0;        /* main fill, always with white text */
+    --color-primary-strong: #003FB8; /* primary hover */
+    --color-accent: #99CAFF;         /* secondary fill, always with ink text */
+    --color-ink: #042E7B;            /* dark surfaces and text */
+
+    /* Blue scale: 100, 300/400, 500, 600 and 700 are the palette colors */
+    --color-brand-50: #F1F8FF;
+    --color-brand-100: #E3F2FF;
+    --color-brand-200: #C4E1FF;
+    --color-brand-300: #99CAFF;
+    --color-brand-400: #99CAFF;
+    --color-brand-500: #1883FF;
+    --color-brand-600: #004EE0;
+    --color-brand-700: #042E7B;
+    --color-brand-800: #042E7B;
+    --color-brand-900: #042E7B;
+    --color-brand-950: #042E7B;
+
+    /* Neutrals tinted towards blue */
+    --color-slate-50: #F5F9FE;
+    --color-slate-100: #EAF2FB;
+    --color-slate-200: #D3E2F3;
+    --color-slate-300: #A9BCD3;
+    --color-slate-400: #6B82A3;
+    --color-slate-500: #4D6385;
+    --color-slate-600: #3A4F72;
+    --color-slate-700: #243B62;
+    --color-slate-800: #0D3472;
+    --color-slate-900: #042E7B;
+    --color-gray-50: #F5F9FE;
+    --color-gray-100: #EAF2FB;
+    --color-gray-200: #D3E2F3;
+    --color-gray-300: #A9BCD3;
+    --color-gray-400: #6B82A3;
+    --color-gray-500: #4D6385;
+    --color-gray-600: #3A4F72;
+    --color-gray-700: #243B62;
+    --color-gray-800: #0D3472;
+    --color-gray-900: #042E7B;
+}
+
 :root {
-    --primary: #16a34a;
-    --secondary: #dcfce7;
+    --primary: #004EE0;
+    --secondary: #99CAFF;
 }
 
 body {
     margin: 0;
     padding: 0;
-    background-color: white;
-    color: #0f172a;
+    background-color: var(--color-page);
+    color: var(--color-ink);
     font-family: 'Electrolize', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

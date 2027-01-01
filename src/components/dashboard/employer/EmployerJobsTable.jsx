@@ -10,8 +10,8 @@ const EmployerJobsTable = ({ jobs }) => {
             className="space-y-6"
         >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex-1 relative flex items-center bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-4 focus-within:ring-green-100 focus-within:border-green-600 transition-all group overflow-hidden max-w-md">
-                    <Search className="absolute left-4 w-4 h-4 text-slate-400 group-focus-within:text-green-600 transition-colors" />
+                <div className="flex-1 relative flex items-center bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-4 focus-within:ring-brand-100 focus-within:border-brand-600 transition-all group overflow-hidden max-w-md">
+                    <Search className="absolute left-4 w-4 h-4 text-slate-400 group-focus-within:text-brand-600 transition-colors" />
                     <input
                         type="text"
                         placeholder="Search active protocols..."
@@ -38,20 +38,20 @@ const EmployerJobsTable = ({ jobs }) => {
                         </thead>
                         <tbody className="divide-y divide-slate-50">
                             {jobs.slice(0, 5).map((job, idx) => (
-                                <tr key={job.id} className="hover:bg-green-50/30 transition-all group cursor-pointer">
+                                <tr key={job.id} className="hover:bg-brand-50/30 transition-all group cursor-pointer">
                                     <td className="px-8 py-6">
                                         <div className="flex items-center gap-4">
-                                            <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center font-bold text-slate-400 text-sm group-hover:bg-green-600 group-hover:text-white transition-all">
+                                            <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center font-bold text-slate-400 text-sm group-hover:bg-primary group-hover:text-white transition-all">
                                                 {job.title.charAt(0)}
                                             </div>
                                             <div>
-                                                <p className="text-sm font-bold text-slate-900 group-hover:text-green-600 transition-colors tracking-tight uppercase">{job.title}</p>
+                                                <p className="text-sm font-bold text-slate-900 group-hover:text-brand-600 transition-colors tracking-tight uppercase">{job.title}</p>
                                                 <p className="text-[9px] font-bold text-slate-300 tracking-widest mt-1 uppercase">ID: 0X-{idx + 104}</p>
                                             </div>
                                         </div>
                                     </td>
                                     <td className="px-8 py-6">
-                                        <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-[9px] font-bold uppercase rounded-lg border border-slate-200 group-hover:border-green-200 group-hover:bg-green-50 group-hover:text-green-700 transition-colors">
+                                        <span className="px-2.5 py-1 bg-slate-100 text-slate-600 text-[9px] font-bold uppercase rounded-lg border border-slate-200 group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-700 transition-colors">
                                             {job.type}
                                         </span>
                                     </td>
@@ -74,7 +74,7 @@ const EmployerJobsTable = ({ jobs }) => {
                                         </div>
                                     </td>
                                     <td className="px-8 py-6 text-right">
-                                        <button className="w-10 h-10 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-slate-400 group-hover:bg-green-600 group-hover:text-white group-hover:border-green-600 transition-all ml-auto shadow-sm">
+                                        <button className="w-10 h-10 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all ml-auto shadow-sm">
                                             <ArrowUpRight className="w-5 h-5" />
                                         </button>
                                     </td>
@@ -84,7 +84,7 @@ const EmployerJobsTable = ({ jobs }) => {
                     </table>
                 </div>
                 <div className="p-6 border-t border-slate-100 bg-slate-50/50 flex justify-center">
-                    <button className="px-6 py-3 text-[10px] font-bold text-slate-400 hover:text-green-600 uppercase tracking-widest transition-all hover:bg-white rounded-xl">
+                    <button className="px-6 py-3 text-[10px] font-bold text-slate-400 hover:text-brand-600 uppercase tracking-widest transition-all hover:bg-white rounded-xl">
                         Access Complete Archive
                     </button>
                 </div>

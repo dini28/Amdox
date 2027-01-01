@@ -5,7 +5,7 @@ import HomeHero from '../components/Home/HomeHero';
 
 const Home = () => {
     return (
-        <div className="min-h-screen bg-white selection:bg-green-500/30">
+        <div className="min-h-screen bg-page selection:bg-brand-500/30">
             <HomeHero />
             <UserPaths />
             <HomeFeatures />

@@ -19,9 +19,9 @@ const SeekerActivityFeed = () => {
                     const Icon = getIcon(item.type);
                     return (
                         <div key={item.id} className="relative pl-6 border-l border-slate-100 last:border-0">
-                            <div className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-green-500 ring-4 ring-white"></div>
+                            <div className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-white"></div>
                             <div className="flex gap-4 items-start group cursor-pointer">
-                                <div className="p-2 bg-slate-50 rounded-lg text-slate-400 group-hover:text-green-600 group-hover:bg-green-50 transition-colors">
+                                <div className="p-2 bg-slate-50 rounded-lg text-slate-400 group-hover:text-brand-600 group-hover:bg-brand-50 transition-colors">
                                     <Icon className="w-4 h-4" />
                                 </div>
                                 <div>

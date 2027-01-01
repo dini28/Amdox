@@ -24,7 +24,7 @@ const SeekerQuickActions = () => {
                     icon={Upload}
                     label="Upload Resume"
                     onClick={() => { }}
-                    colorClass="bg-green-50 text-green-700 hover:bg-green-100"
+                    colorClass="bg-brand-50 text-brand-700 hover:bg-brand-100"
                 />
                 <ActionButton
                     icon={Edit}

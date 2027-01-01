@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { useJobContext } from '../../../context/JobContext';
+import { useStoredState } from '../../../hooks/useStoredState';
+import { timeAgo } from '../../../utils/time';
 import { Search, MoreVertical, Reply, CheckCircle2, ArrowLeft } from 'lucide-react';
 
 const seekerMockMessages = [
@@ -10,7 +13,7 @@ const seekerMockMessages = [
         lastMessage: "The team was very impressed with your portfolio...",
         time: "10m ago",
         unread: true,
-        bg: "bg-blue-50 text-blue-600"
+        bg: "bg-brand-50 text-brand-600"
     },
     {
         id: 2,
@@ -20,7 +23,7 @@ const seekerMockMessages = [
         lastMessage: "Are you available for a quick sync tomorrow?",
         time: "2h ago",
         unread: false,
-        bg: "bg-purple-50 text-purple-600"
+        bg: "bg-brand-50 text-brand-600"
     },
     {
         id: 3,
@@ -30,7 +33,7 @@ const seekerMockMessages = [
         lastMessage: "Your profile has appeared in 12 new searches.",
         time: "1d ago",
         unread: true,
-        bg: "bg-green-50 text-green-600"
+        bg: "bg-brand-50 text-brand-600"
     }
 ];
 
@@ -43,7 +46,7 @@ const employerMockMessages = [
         lastMessage: "I've attached my updated resume and portfolio...",
         time: "5m ago",
         unread: true,
-        bg: "bg-emerald-50 text-emerald-600"
+        bg: "bg-brand-50 text-brand-600"
     },
     {
         id: 2,
@@ -53,7 +56,7 @@ const employerMockMessages = [
         lastMessage: "Thank you for the opportunity. I am available for...",
         time: "1h ago",
         unread: false,
-        bg: "bg-indigo-50 text-indigo-600"
+        bg: "bg-brand-50 text-brand-600"
     },
     {
         id: 3,
@@ -69,7 +72,32 @@ const employerMockMessages = [
 
 const MessagesList = ({ mode = 'seeker' }) => {
     const [selectedId, setSelectedId] = useState(null);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [draft, setDraft] = useState('');
+    const { accountKey } = useJobContext();
+    const [repliesByThread, setRepliesByThread] = useStoredState(`amdox_replies_${accountKey}`, {});
+
     const messages = mode === 'employer' ? employerMockMessages : seekerMockMessages;
+    const visibleMessages = messages.filter(m =>
+        [m.sender, m.role, m.lastMessage].some(text => text.toLowerCase().includes(searchTerm.trim().toLowerCase()))
+    );
+    const replies = repliesByThread[selectedId] || [];
+
+    const openThread = (id) => {
+        setSelectedId(id);
+        setDraft('');
+    };
+
+    const sendReply = (e) => {
+        e.preventDefault();
+        const text = draft.trim();
+        if (!text) return;
+        setRepliesByThread(prev => ({
+            ...prev,
+            [selectedId]: [...(prev[selectedId] || []), { text, sentAt: Date.now() }]
+        }));
+        setDraft('');
+    };
 
     const activeMessage = messages.find(m => m.id === selectedId);
 
@@ -79,10 +107,12 @@ const MessagesList = ({ mode = 'seeker' }) => {
             {/* Conversations Sidebar */}
             <div className={`w-full lg:w-96 border-b lg:border-b-0 lg:border-r border-slate-100 bg-slate-50/50 flex flex-col ${selectedId ? 'hidden lg:flex' : 'flex'}`}>
                 <div className="p-6 border-b border-slate-200">
-                    <div className="relative flex items-center bg-white border border-slate-200 rounded-xl shadow-sm focus-within:ring-2 focus-within:ring-green-600 transition-all">
+                    <div className="relative flex items-center bg-white border border-slate-200 rounded-xl shadow-sm focus-within:ring-2 focus-within:ring-brand-600 transition-all">
                         <Search className="absolute left-4 w-4 h-4 text-slate-400" />
                         <input
                             type="text"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
                             placeholder={mode === 'employer' ? "SEARCH CANDIDATES..." : "SEARCH INBOX..."}
                             className="w-full pl-10 pr-4 py-3 bg-transparent text-xs font-bold placeholder:text-slate-300 outline-none uppercase tracking-wide text-slate-900"
                         />
@@ -90,11 +120,11 @@ const MessagesList = ({ mode = 'seeker' }) => {
                 </div>
 
                 <div className="flex-1 overflow-y-auto">
-                    {messages.map((msg) => (
+                    {visibleMessages.map((msg) => (
                         <div
                             key={msg.id}
-                            onClick={() => setSelectedId(msg.id)}
-                            className={`p-6 border-b border-slate-100 cursor-pointer transition-all hover:bg-white group ${selectedId === msg.id ? 'bg-white border-l-4 border-l-green-600 shadow-sm' : 'border-l-4 border-l-transparent'}`}
+                            onClick={() => openThread(msg.id)}
+                            className={`p-6 border-b border-slate-100 cursor-pointer transition-all hover:bg-white group ${selectedId === msg.id ? 'bg-white border-l-4 border-l-brand-600 shadow-sm' : 'border-l-4 border-l-transparent'}`}
                         >
                             <div className="flex items-start gap-4">
                                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg ${msg.bg}`}>
@@ -107,7 +137,7 @@ const MessagesList = ({ mode = 'seeker' }) => {
                                         </h4>
                                         <span className="text-[10px] font-bold text-slate-400 uppercase">{msg.time}</span>
                                     </div>
-                                    <p className="text-[10px] font-bold text-green-600 uppercase tracking-tight mb-2 truncate">{msg.role}</p>
+                                    <p className="text-[10px] font-bold text-brand-600 uppercase tracking-tight mb-2 truncate">{msg.role}</p>
                                     <p className="text-sm text-slate-500 line-clamp-2 leading-relaxed">{msg.lastMessage}</p>
                                 </div>
                             </div>
@@ -133,7 +163,7 @@ const MessagesList = ({ mode = 'seeker' }) => {
                                 <div>
                                     <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight">{activeMessage.sender}</h3>
                                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                                        <div className="w-2 h-2 bg-green-500 rounded-full" /> Online
+                                        <span className="w-2 h-2 bg-primary rounded-full" /> Online
                                     </p>
                                 </div>
                             </div>
@@ -159,30 +189,34 @@ const MessagesList = ({ mode = 'seeker' }) => {
                                 </div>
                             </div>
 
-                            {/* Sent (Mock) */}
-                            <div className="flex flex-col items-end gap-2 max-w-xl ml-auto">
-                                <div className="bg-green-600 p-6 rounded-2xl rounded-tr-none shadow-lg shadow-green-600/10 text-white leading-relaxed text-sm">
-                                    <p>{mode === 'employer' ? "Great, let's schedule a technical interview." : "Thanks for the update! I am available."}</p>
+                            {/* Sent */}
+                            {replies.map((reply) => (
+                                <div key={reply.sentAt} className="flex flex-col items-end gap-2 max-w-xl ml-auto">
+                                    <div className="bg-primary p-6 rounded-2xl rounded-tr-none shadow-lg shadow-brand-600/10 text-white leading-relaxed text-sm">
+                                        <p className="whitespace-pre-wrap break-words">{reply.text}</p>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-[10px] font-bold text-slate-400 uppercase">{timeAgo(reply.sentAt)}</span>
+                                        <CheckCircle2 className="w-3 h-3 text-brand-600" />
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-2">
-                                    <span className="text-[10px] font-bold text-slate-300 uppercase">10:45 AM</span>
-                                    <CheckCircle2 className="w-3 h-3 text-green-600" />
-                                </div>
-                            </div>
+                            ))}
                         </div>
 
                         {/* Input Area */}
                         <div className="p-6 bg-white border-t border-slate-200">
-                            <div className="flex gap-4">
+                            <form onSubmit={sendReply} className="flex gap-4">
                                 <input
                                     type="text"
+                                    value={draft}
+                                    onChange={(e) => setDraft(e.target.value)}
                                     placeholder="Type your message..."
-                                    className="flex-1 bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all"
+                                    className="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 transition-all"
                                 />
-                                <button className="px-6 bg-slate-900 text-white rounded-2xl hover:bg-green-600 transition-colors flex items-center justify-center shadow-lg shadow-slate-900/10">
+                                <button type="submit" aria-label="Send message" className="px-6 bg-slate-900 text-white rounded-2xl hover:bg-primary hover:text-white transition-colors flex items-center justify-center shadow-lg shadow-slate-900/10">
                                     <Reply className="w-5 h-5" />
                                 </button>
-                            </div>
+                            </form>
                         </div>
                     </>
                 ) : (

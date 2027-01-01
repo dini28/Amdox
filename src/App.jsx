@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 import { JobProvider } from './context/JobContext';
 
 import Layout from './components/Layout';
+import RequireAuth from './components/RequireAuth';
 import Home from './pages/Home';
 import ExploreJobs from './pages/ExploreJobs';
 import JobSeekerDashboard from './pages/JobSeekerDashboard';
@@ -17,7 +18,6 @@ import RegisterJobSeeker from './pages/RegisterJobSeeker';
 import RegisterJobLister from './pages/RegisterJobLister';
 import RegisterSelection from './pages/RegisterSelection';
 import PostJob from './pages/PostJob';
-import Placeholder from './pages/Placeholder';
 import Candidates from './pages/Candidates';
 import Settings from './pages/Settings';
 import SavedItems from './pages/SavedItems';
@@ -37,19 +37,26 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<AboutUs />} />
 
-              <Route path="/dashboard/seeker" element={<JobSeekerDashboard />} />
               <Route path="/explorejobs" element={<ExploreJobs />} />
-              <Route path="/profile/seeker" element={<Profile />} />
-              <Route path="/messages/seeker" element={<Messages />} />
 
-              <Route path="/dashboard/employer" element={<EmployerDashboard />} />
-              <Route path="/employer/postjob" element={<PostJob />} />
-              <Route path="/profile/employer" element={<CompanyProfile />} />
-              <Route path="/candidates" element={<Candidates />} />
-              <Route path="/messages/employer" element={<Messages />} />
+              <Route element={<RequireAuth role="seeker" />}>
+                <Route path="/dashboard/seeker" element={<JobSeekerDashboard />} />
+                <Route path="/profile/seeker" element={<Profile />} />
+                <Route path="/messages/seeker" element={<Messages />} />
+              </Route>
 
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/saved" element={<SavedItems />} />
+              <Route element={<RequireAuth role="employer" />}>
+                <Route path="/dashboard/employer" element={<EmployerDashboard />} />
+                <Route path="/employer/postjob" element={<PostJob />} />
+                <Route path="/profile/employer" element={<CompanyProfile />} />
+                <Route path="/candidates" element={<Candidates />} />
+                <Route path="/messages/employer" element={<Messages />} />
+              </Route>
+
+              <Route element={<RequireAuth />}>
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/saved" element={<SavedItems />} />
+              </Route>
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -1,41 +1,10 @@
-import { Bell, CheckCircle, Clock, Sparkles, AlertTriangle } from 'lucide-react';
-
-const mockNotifications = [
-    {
-        id: 1,
-        title: "Application Reviewed",
-        message: "Your application for Senior Developer at TechFlow has been reviewed.",
-        time: "10m ago",
-        type: "success",
-        read: false
-    },
-    {
-        id: 2,
-        title: "New Job Match",
-        message: "We found a new role that matches your 'Executive Protocol' criteria.",
-        time: "1h ago",
-        type: "info",
-        read: false
-    },
-    {
-        id: 3,
-        title: "Profile Incomplete",
-        message: "Please add your latest project to reach 100% profile completion.",
-        time: "3h ago",
-        type: "warning",
-        read: true
-    },
-    {
-        id: 4,
-        title: "System Update",
-        message: "The platform has been updated with new security features.",
-        time: "1d ago",
-        type: "system",
-        read: true
-    }
-];
+import { CheckCircle, Clock, Sparkles, AlertTriangle } from 'lucide-react';
+import { useJobContext } from '../../../context/JobContext';
 
 const NotificationsList = () => {
+    const { notifications, markNotificationRead, markAllNotificationsRead } = useJobContext();
+    const unreadCount = notifications.filter(n => !n.read).length;
+
     const getIcon = (type) => {
         switch (type) {
             case 'success': return CheckCircle;
@@ -47,10 +16,10 @@ const NotificationsList = () => {
 
     const getColors = (type) => {
         switch (type) {
-            case 'success': return "bg-green-50 text-green-600 border-green-100";
+            case 'success': return "bg-brand-50 text-brand-600 border-brand-100";
             case 'warning': return "bg-amber-50 text-amber-600 border-amber-100";
             case 'system': return "bg-slate-50 text-slate-600 border-slate-200";
-            default: return "bg-blue-50 text-blue-600 border-blue-100";
+            default: return "bg-brand-50 text-brand-600 border-brand-100";
         }
     };
 
@@ -62,22 +31,22 @@ const NotificationsList = () => {
                     <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Activity & Alerts</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 bg-green-600 text-white text-[10px] font-bold rounded-lg uppercase tracking-widest shadow-lg shadow-green-600/20">
-                        2 Unread
+                    <span className="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-lg uppercase tracking-widest shadow-lg shadow-brand-600/20">
+                        {unreadCount} Unread
                     </span>
-                    <button className="px-3 py-1 bg-white border border-slate-200 text-slate-500 text-[10px] font-bold rounded-lg uppercase tracking-widest hover:bg-slate-50 transition-colors">
+                    <button onClick={markAllNotificationsRead} className="px-3 py-1 bg-white border border-slate-200 text-slate-500 text-[10px] font-bold rounded-lg uppercase tracking-widest hover:bg-slate-50 transition-colors">
                         Mark All Read
                     </button>
                 </div>
             </div>
 
             <div className="divide-y divide-slate-50">
-                {mockNotifications.map((notif) => {
+                {notifications.map((notif) => {
                     const Icon = getIcon(notif.type);
                     const colors = getColors(notif.type);
 
                     return (
-                        <div key={notif.id} className={`p-6 hover:bg-slate-50 transition-all flex gap-6 ${!notif.read ? 'bg-slate-50/60' : ''}`}>
+                        <div key={notif.id} onClick={() => markNotificationRead(notif.id)} className={`p-6 cursor-pointer hover:bg-slate-50 transition-all flex gap-6 ${!notif.read ? 'bg-slate-50/60' : ''}`}>
                             <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${colors}`}>
                                 <Icon className="w-5 h-5" />
                             </div>
@@ -90,7 +59,7 @@ const NotificationsList = () => {
                             </div>
                             {!notif.read && (
                                 <div className="flex items-center">
-                                    <div className="w-2 h-2 rounded-full bg-green-600 shadow-sm ring-4 ring-green-50"></div>
+                                    <div className="w-2 h-2 rounded-full bg-primary shadow-sm ring-4 ring-brand-50"></div>
                                 </div>
                             )}
                         </div>

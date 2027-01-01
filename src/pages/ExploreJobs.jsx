@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, SlidersHorizontal, ArrowRight, FilterX } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import JobCard from '../components/JobCard';
@@ -8,6 +8,7 @@ import Button from '../components/Button';
 import { useJobContext } from '../context/JobContext';
 import { useDebounce } from '../hooks/useDebounce';
 import { cn } from '../utils/cn';
+import { createEmptyFilters, filterJobs } from '../utils/jobFilters';
 import { DashboardContainer } from '../components/dashboard/common/DashboardContainer';
 import ExploreHeader from '../components/dashboard/explore/ExploreHeader';
 
@@ -21,13 +22,7 @@ const ExploreJobs = () => {
     const [viewMode, setViewMode] = useState('grid');
 
     // Filter State
-    const [filters, setFilters] = useState({
-        type: [],
-        level: [],
-        locationType: [],
-        datePosted: [],
-        salaryRange: [0, 200]
-    });
+    const [filters, setFilters] = useState(createEmptyFilters);
 
     useEffect(() => {
         if (searchTerm !== debouncedSearch) setIsLoading(true);
@@ -37,28 +32,7 @@ const ExploreJobs = () => {
         }
     }, [debouncedSearch, searchTerm]);
 
-    const filteredJobs = useMemo(() => {
-        return allJobs.filter(job => {
-            const matchesSearch = job.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
-                job.company.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
-                job.skills?.some(s => s.toLowerCase().includes(debouncedSearch.toLowerCase()));
-
-            const matchesType = filters.type.length === 0 || filters.type.includes(job.type);
-
-            // Allow simplified matching for demo purposes since mock data is limited
-            const matchesLevel = filters.level.length === 0 || filters.level.includes(job.experience) || job.experience.includes(filters.level[0]?.split(' ')[0]);
-
-            const matchesLocation = filters.locationType.length === 0 || filters.locationType.includes(job.location) || (filters.locationType.includes('Remote') && job.location === 'Remote');
-
-            const jobSalary = parseInt(job.salary?.replace(/\D/g, '') || '0');
-            const matchesSalary = jobSalary >= filters.salaryRange[0] && jobSalary <= filters.salaryRange[1];
-
-            // Simplified date filtering
-            const matchesDate = filters.datePosted.length === 0 || true; // Placeholder for actual date logic parsing '2 days ago'
-
-            return matchesSearch && matchesType && matchesLevel && matchesLocation && matchesSalary && matchesDate;
-        });
-    }, [allJobs, debouncedSearch, filters]);
+    const filteredJobs = filterJobs(allJobs, debouncedSearch, filters);
 
     const isAppplied = (jobId) => user?.appliedJobs?.includes(jobId);
 
@@ -93,8 +67,8 @@ const ExploreJobs = () => {
 
                     <div className="flex-1 min-w-0 space-y-6">
                         {/* Search Bar */}
-                        <div className="relative flex items-center bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-4 focus-within:ring-green-100 focus-within:border-green-600 transition-all group overflow-hidden">
-                            <Search className="absolute left-6 w-5 h-5 text-slate-400 group-focus-within:text-green-600 transition-colors" />
+                        <div className="relative flex items-center bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-4 focus-within:ring-brand-100 focus-within:border-brand-600 transition-all group overflow-hidden">
+                            <Search className="absolute left-6 w-5 h-5 text-slate-400 group-focus-within:text-brand-600 transition-colors" />
                             <input
                                 type="text"
                                 value={searchTerm}
@@ -107,7 +81,7 @@ const ExploreJobs = () => {
                                     variant="text"
                                     size="sm"
                                     onClick={() => setIsFilterMobileOpen(true)}
-                                    className="p-2 bg-slate-50 rounded-xl text-slate-400 hover:text-green-600 transition-colors h-auto w-auto"
+                                    className="p-2 bg-slate-50 rounded-xl text-slate-400 hover:text-brand-600 transition-colors h-auto w-auto"
                                     icon={SlidersHorizontal}
                                 />
                             </div>
@@ -128,7 +102,7 @@ const ExploreJobs = () => {
                                     exit={{ opacity: 0 }}
                                     className={cn(
                                         "grid gap-6",
-                                        viewMode === 'grid' ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3" : "grid-cols-1"
+                                        viewMode === 'grid' ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3" : "grid-cols-1"
                                     )}
                                 >
                                     {[1, 2, 3, 4].map(i => <SkeletonJobCard key={i} />)}
@@ -139,7 +113,7 @@ const ExploreJobs = () => {
                                     layout
                                     className={cn(
                                         "grid gap-6",
-                                        viewMode === 'grid' ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3" : "grid-cols-1"
+                                        viewMode === 'grid' ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3" : "grid-cols-1"
                                     )}
                                 >
                                     {filteredJobs.map((job, idx) => (
@@ -150,7 +124,6 @@ const ExploreJobs = () => {
                                             viewMode={viewMode}
                                             onClick={setSelectedJob}
                                             isApplied={isAppplied(job.id)}
-                                            isSaved={user?.savedJobs?.includes(job.id)}
                                         />
                                     ))}
                                 </motion.div>
@@ -171,7 +144,7 @@ const ExploreJobs = () => {
                                     <Button
                                         variant="dark"
                                         size="sm"
-                                        onClick={() => { setSearchTerm(''); setFilters({ type: [], level: [], locationType: [], datePosted: [], salaryRange: [0, 200] }); }}
+                                        onClick={() => { setSearchTerm(''); setFilters(createEmptyFilters()); }}
                                         className="mt-8 px-8 py-3 text-[10px] tracking-widest uppercase rounded-xl shadow-lg shadow-slate-900/10 h-auto"
                                     >
                                         Clear All Filters
@@ -187,8 +160,6 @@ const ExploreJobs = () => {
                 job={selectedJob}
                 isOpen={!!selectedJob}
                 onClose={() => setSelectedJob(null)}
-                isApplied={selectedJob ? isAppplied(selectedJob.id) : false}
-                isSaved={user?.savedJobs?.includes(selectedJob?.id)}
             />
 
             {/* Mobile Filter Modal */}
@@ -219,9 +190,7 @@ const ExploreJobs = () => {
                                     icon={ArrowRight}
                                 />
                             </div>
-                            <div className="p-6">
-                                <FilterSidebar filters={filters} setFilters={setFilters} />
-                            </div>
+                            <FilterSidebar filters={filters} setFilters={setFilters} mobile onClose={() => setIsFilterMobileOpen(false)} />
                         </motion.div>
                     </div>
                 )}

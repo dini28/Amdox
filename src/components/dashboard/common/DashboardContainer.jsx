@@ -1,7 +1,7 @@
 export const DashboardContainer = ({ children }) => {
     return (
-        <div className="min-h-screen bg-slate-50 transition-colors duration-500 p-6 lg:p-10 pt-32">
-            <div className="max-w-full space-y-10">
+        <div className="min-h-screen bg-page px-4 pt-24 pb-10 sm:px-6 lg:px-8 lg:pt-28">
+            <div className="max-w-[1600px] mx-auto space-y-6 lg:space-y-8">
                 {children}
             </div>
         </div>

@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DashboardContainer } from '../components/dashboard/common/DashboardContainer';
 import SeekerMessagesHeader from '../components/dashboard/messages/SeekerMessagesHeader';
@@ -8,7 +7,9 @@ import MessagesList from '../components/dashboard/messages/MessagesList';
 import NotificationsList from '../components/dashboard/messages/NotificationsList';
 
 const Messages = () => {
-    const [activeTab, setActiveTab] = useState('messages');
+    const [searchParams, setSearchParams] = useSearchParams();
+    const activeTab = searchParams.get('tab') === 'notifications' ? 'notifications' : 'messages';
+    const setActiveTab = (tab) => setSearchParams(tab === 'notifications' ? { tab } : {}, { replace: true });
     const location = useLocation();
     const isEmployer = location.pathname.includes('employer');
 
